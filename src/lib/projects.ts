@@ -113,11 +113,12 @@ export const projects: Project[] = [
 		highlights: [
 			'Modular PowerShell codebase: UI-free helpers, one file per tab, explicit load order',
 			'Packaged into a single EXE that self-elevates through UAC',
-			'GitHub Actions build the EXE on every push and publish releases on tags',
-			'Generates a QC report so each machine leaves in a known state'
+			'GitHub Actions build the EXE on every push, and the internal repo publishes releases on tags',
+			'Generates a QC report so each machine leaves in a known state',
+			'Internal tool with sensitive data, shared as a generic public version'
 		],
 		tech: ['PowerShell', 'WinForms', 'GitHub Actions', 'Windows'],
-		repo: 'https://github.com/CHaucke89/canfield-deployment-toolkit',
+		repo: 'https://github.com/CHaucke89/deployment-toolkit',
 		role: 'Sole author',
 		problem: [
 			'Setting up a workstation for Canfield imaging software meant working through a long list of manual steps: renaming the machine, setting the clock, creating several local accounts, enrolling remote access and device management, finding and running the right installer, and cleaning up old site data.',
@@ -126,7 +127,8 @@ export const projects: Project[] = [
 		built: [
 			'The toolkit is a WinForms app written in PowerShell, with one tab per stage of the setup: Computer, Remote Access, Canfield Capture, Users, Cleanup, Scripts and a final Summary that checks the machine and saves a QC report.',
 			'It finds installers on attached USB drives automatically, looks up remote-access deploy IDs from a CSV, and replaces all the features of the older setup tool so technicians only need one app.',
-			'It can run as a script, but most people use the packaged CDT.exe. GitHub Actions build that EXE on every push and publish a versioned release whenever a tag is pushed.'
+			'It can run as a script, but most people use the packaged CDT.exe. GitHub Actions build that EXE on every push and publish a versioned release whenever a tag is pushed.',
+			'The toolkit is an internal Canfield tool that contains company and client data, so its repository is private. I published a generic public version with the company and product names, client data, code signing and releases left out, and placeholder data in the screenshots.'
 		],
 		challenges: [
 			{
