@@ -21,8 +21,9 @@
 	<p>
 		At Canfield, I work directly with our machines: building, calibrating, and troubleshooting
 		clinical imaging systems. When setting up the computers that drive our systems became cumbersome,
-		I wrote the <a href="https://github.com/CHaucke89/canfield-deployment-toolkit">Canfield Deployment Toolkit</a>
-		to turn it into one guided app, with automated builds and releases on GitHub.
+		I wrote the <a href="https://github.com/CHaucke89/deployment-toolkit">Canfield Deployment Toolkit</a>
+		to turn it into one guided app, with automated builds and releases on GitHub. It’s an internal tool
+		with sensitive company and client data, so the code I share is a generic public version.
 	</p>
 
 	<p>

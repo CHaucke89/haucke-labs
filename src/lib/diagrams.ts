@@ -459,7 +459,7 @@ const canfield: Diagram = {
 			w: 190,
 			kind: 'mine',
 			detail:
-				'Every push builds the EXE as an artifact. Pushing a version tag builds it again, stamps the version and publishes a GitHub Release.'
+				'Every push builds the EXE as an artifact. In the internal repo, pushing a version tag builds it again, stamps the version and publishes a GitHub Release.'
 		},
 		{
 			id: 'build',
