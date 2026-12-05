@@ -58,7 +58,7 @@ The problem with that was the tmux session would not always come back up; runnin
   
 ## What worked: a bind mount over the touch count
 
-If I can't change the real file, I can change what the boot logic sees. I created a fake touch count file stored elsewhere on the device, and set it up to bind mount over the location of the real touch count. When a soft reboot happens, the reset check reads my fake file, sees zero touches, and moves on.
+If I can't change the real file, I can change what the boot logic sees. Every time the software launches, `/etc/mtab` is checked for an existing bind mount of the fake `touch_count`, with its presence indicating a soft reboot has been triggered. If none is found (like after a standard reboot), then it checks for `/data/touch_count`, creating it if not found. Finally, the bind mount. When a soft reboot happens, the reset check reads my fake file, sees zero touches, and moves on.
 
 ```bash
 TOUCH_COUNT="/sys/class/input/input2/device/touch_count"
