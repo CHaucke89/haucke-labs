@@ -22,7 +22,7 @@
 		"@sveltejs/adapter-cloudflare": "^8.0.2",
 		"@sveltejs/kit": "^3.4.1",
 		"@sveltejs/vite-plugin-svelte": "^7.3.2",
-		"@types/node": "^26.6.6",
+		"@types/node": "^26.6.11",
 		"marked": "18.2.0",
 		"shiki": "4.6.0",
 		"svelte": "^5.59.2",
