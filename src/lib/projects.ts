@@ -109,15 +109,17 @@ export const projects: Project[] = [
 		name: 'Canfield Deployment Toolkit',
 		tagline: 'One GUI for every step of setting up a Windows imaging workstation',
 		summary:
-			'A Windows desktop tool that turns a long manual setup checklist into a single guided app: machine configuration, user accounts, remote-access enrollment, software installs, cleanup and a QC report at the end.',
+			'A Windows desktop tool that turns a long manual setup checklist into a single guided app: machine configuration, user accounts, remote-access enrollment, software installs, cleanup and a QC report at the end. A saved site profile can run the whole setup in one go.',
 		highlights: [
 			'Modular PowerShell codebase: UI-free helpers, one file per tab, explicit load order',
+			'Runs a whole site setup from a site profile, restarting mid-run and carrying on after sign-in',
+			'Long jobs run in the background, so the window stays usable',
 			'Packaged into a single EXE that self-elevates through UAC',
-			'GitHub Actions build the EXE on every push, and the internal repo publishes releases on tags',
+			'GitHub Actions build the EXE and run Pester tests on every push, scan the history for secrets, and the internal repo publishes releases on tags',
 			'Generates a QC report so each machine leaves in a known state',
 			'Internal tool with sensitive data, shared as a generic public version'
 		],
-		tech: ['PowerShell', 'WinForms', 'GitHub Actions', 'Windows'],
+		tech: ['PowerShell', 'WinForms', 'Pester', 'GitHub Actions', 'Windows'],
 		repo: 'https://github.com/CHaucke89/deployment-toolkit',
 		role: 'Sole author',
 		problem: [
@@ -125,15 +127,24 @@ export const projects: Project[] = [
 			'Doing it by hand was slow and easy to get slightly wrong, and an older setup tool only covered part of the list.'
 		],
 		built: [
-			'The toolkit is a WinForms app written in PowerShell, with one tab per stage of the setup: Computer, Remote Access, Canfield Capture, Users, Cleanup, Scripts and a final Summary that checks the machine and saves a QC report.',
-			'It finds installers on attached USB drives automatically, looks up remote-access deploy IDs from a CSV, and replaces all the features of the older setup tool so technicians only need one app.',
-			'It can run as a script, but most people use the packaged CDT.exe. GitHub Actions build that EXE on every push and publish a versioned release whenever a tag is pushed.',
+			'The toolkit is a WinForms app written in PowerShell, with one page per stage of the setup: Setup, Computer, Remote Access, Canfield Capture, Users, Cleanup, Scripts and a final Summary that checks the machine and saves a QC report. The same checks put status dots in the sidebar, and double-clicking a check opens the page that fixes it.',
+			'The Setup page reads a site profile and lists each step it asks for as done or to do on this computer. Run All runs every step that isn’t done, in order, and stops at the first failure. Profiles are made in a form, inside the toolkit or in a standalone profile editor EXE, so nobody edits JSON by hand.',
+			'It finds installers on attached USB drives automatically, looks up remote-access deploy IDs from a CSV, and replaces all the features of the older setup tool so technicians only need one app. At launch, a pre-flight check looks for anything a setup would be missing, such as a pending restart, internet access, disk space or a USB drive.',
+			'It can run as a script, but most people use the packaged CDT.exe. GitHub Actions build that EXE and the profile editor on every push, run a smoke test and Pester tests on Windows PowerShell 5.1, scan the full git history for secrets with gitleaks, and publish a versioned release whenever a tag is pushed.',
 			'The toolkit is an internal Canfield tool that contains company and client data, so its repository is private. I published a generic public version with the company and product names, client data, code signing and releases left out, and placeholder data in the screenshots.'
 		],
 		challenges: [
 			{
 				title: 'Keeping a growing script maintainable',
 				body: 'The first version was one large script. I refactored it into UI-free helper modules, a shared UI layer and one file per tab, loaded in a fixed order. The build script inlines everything in that same order to produce a single EXE, so the source stays modular and the output stays a single file.'
+			},
+			{
+				title: 'Picking up after a restart',
+				body: 'Renaming the computer needs a restart partway through a setup. In a Run All, the toolkit restarts the machine, reopens on the Setup page after sign-in and runs the remaining steps by itself, but only once Windows is using the new name.'
+			},
+			{
+				title: 'Keeping the window responsive',
+				body: 'Installs and status checks used to freeze the window. Now they run in their own runspaces that report back to the UI thread, and a shared guard makes sure only one installer runs at a time, since Windows can’t run two.'
 			},
 			{
 				title: 'Admin rights done right',

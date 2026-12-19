@@ -411,12 +411,12 @@ const canfield: Diagram = {
 		{
 			id: 'tabs',
 			label: 'Tabs',
-			sub: '7 files, one per stage',
+			sub: '8 files, one per stage',
 			x: 490,
 			y: 56,
 			kind: 'mine',
 			detail:
-				'Computer, Remote Access, Canfield Capture, Users, Cleanup Tool, Scripts and Summary. Each tab is its own file and only handles UI, calling helpers for the real work.'
+				'Setup, Computer, Remote Access, Canfield Capture, Users, Cleanup Tool, Scripts and Summary. Each tab is its own file and only handles UI, calling helpers for the real work.'
 		},
 		{
 			id: 'lib',
@@ -426,7 +426,7 @@ const canfield: Diagram = {
 			y: 166,
 			kind: 'mine',
 			detail:
-				'USB discovery, sponsor CSV lookup, local users, database cleanup, validation and status checks. Keeping these free of UI code makes them easy to reason about and reuse.'
+				'USB discovery, sponsor CSV lookup, local users, database cleanup, validation, status and pre-flight checks, and site profiles. Pester tests cover them in CI. Keeping these free of UI code makes them easy to reason about and reuse.'
 		},
 		{
 			id: 'inputs',
@@ -453,13 +453,13 @@ const canfield: Diagram = {
 		{
 			id: 'actions',
 			label: 'GitHub Actions',
-			sub: 'push → build, tag → release',
+			sub: 'push → build + test, tag → release',
 			x: 30,
 			y: 306,
 			w: 190,
 			kind: 'mine',
 			detail:
-				'Every push builds the EXE as an artifact. In the internal repo, pushing a version tag builds it again, stamps the version and publishes a GitHub Release.'
+				'Every push runs the smoke and Pester tests, builds the EXEs as artifacts and scans the history for secrets. In the internal repo, pushing a version tag builds it again, stamps the version and publishes a GitHub Release.'
 		},
 		{
 			id: 'build',
@@ -469,7 +469,7 @@ const canfield: Diagram = {
 			y: 306,
 			kind: 'mine',
 			detail:
-				'Reads LoadOrder.ps1 and inlines every source file into one script, so the shipped EXE has no loose files to lose.'
+				'Reads LoadOrder.ps1 and inlines every source file into one script, so the shipped EXE has no loose files to lose. The standalone profile editor is built the same way from its own load order.'
 		},
 		{
 			id: 'ps2exe',
