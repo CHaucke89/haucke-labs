@@ -9,7 +9,7 @@ tags: [openpilot, Linux, Python, Bash]
 
 ## Why I wanted a soft reboot
 
-I maintain cloudypilot, my personal fork of sunnypilot/openpilot for the Kia EV6. When actively developing on the device, a full hardware reboot is a pain for two reasons: it takes a while, and it kills any SSH session you have open. I wanted a way to restart the software quickly without dropping my connection, and a way to quickly restart openpilot while in the car, if needed.
+I maintain cloudypilot, my personal fork of sunnypilot/openpilot primarily geared toward HKG angle steering vehicles. When actively developing on the device, a full hardware reboot is a pain for two reasons: it takes a while, and it kills any SSH session you have open. I wanted a way to restart the software quickly without dropping my connection, and a way to quickly restart openpilot while in the car, if needed.
 
 So I built a soft reboot. Restarting the software stack is the easy part: `sudo systemctl restart comma`
 The hard part was a side effect I didn't see coming.

@@ -260,7 +260,7 @@ const cloudypilot: Diagram = {
 		{
 			id: 'car',
 			label: 'Car',
-			sub: '2026 Kia EV6, CAN bus',
+			sub: 'CAN bus',
 			x: 290,
 			y: 56,
 			kind: 'external',

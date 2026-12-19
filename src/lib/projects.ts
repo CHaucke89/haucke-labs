@@ -19,7 +19,7 @@ export const projects: Project[] = [
 	{
 		slug: 'cloudypilot',
 		name: 'cloudypilot',
-		tagline: 'A driver-assistance fork of sunnypilot, tuned for the 2026 Kia EV6',
+		tagline: 'A driver-assistance fork of sunnypilot, tuned for HKG angle steering vehicles.',
 		summary:
 			'A personal fork of sunnypilot, itself a fork of comma.ai’s openpilot, the open source driver-assistance system. I maintain it against a fast-moving upstream and add controls and quality-of-life features for my own car.',
 		highlights: [
