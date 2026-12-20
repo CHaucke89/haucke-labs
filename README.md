@@ -10,6 +10,7 @@ Built with SvelteKit and TypeScript, prerendered and deployed to Cloudflare Work
 pnpm install
 pnpm dev        # local dev server
 pnpm check      # type-check
+pnpm test       # unit tests (Vitest)
 pnpm build      # production build (the Angular and React guestbooks, then the site)
 pnpm build:angular  # just the Angular guestbook, needed once before `pnpm dev` to see /guestbook/angular
 pnpm build:react    # just the React guestbook, needed once before `pnpm dev` to see /guestbook/react
@@ -26,6 +27,7 @@ pnpm deploy     # build and deploy with wrangler
 - `src/lib/lab.ts`, `src/routes/lab/`, `src/routes/api/lab/`: the live lab dashboard (see below).
 - `src/lib/server/session.ts`, `src/routes/auth/`, `src/routes/guestbook/`, `migrations/`: GitHub and Google sign-in and the guestbook (see below).
 - `src/lib/server/ask.ts`, `src/routes/ask/`, `src/routes/api/ask/`, `scripts/readmes.ts`: the "Ask about my work" assistant (see below).
+- `src/lib/explainers/`, `src/lib/components/TimeSeries.svelte`: interactive explainers built from drive-log clips (see below).
 - `angular-guestbook/`, `react-guestbook/`: the Angular and React versions of the guestbook, each a pnpm workspace package (see below).
 
 ## Blog
@@ -202,6 +204,25 @@ One-time setup:
    ```
 
 For local development, set `ANTHROPIC_API_KEY` in `.dev.vars` and apply the migrations with `--local`. The limits and the model are constants at the top of `src/lib/server/ask.ts`.
+
+## Drive-log explainers
+
+Blog posts can embed interactive charts built from short clips of real cloudypilot drives. Put a placeholder in the Markdown:
+
+```html
+<div data-explainer="blinker-delay" data-clip="blinker-delay">
+<p><em>This interactive chart needs JavaScript.</em></p>
+</div>
+```
+
+`src/lib/explainers/mount.ts` finds these after the post renders and mounts the named explainer with the clip `src/lib/explainers/data/<data-clip>.json` (`data-clip` defaults to the explainer's name). Both load lazily, so other posts don't download them. The placeholder's content shows until the explainer loads.
+
+Clips come from cloudypilot's extractor (`openpilot/cloudypilot/tools/explainers/` in that repo), which only reads an allowlist of signals and writes two files. Copy both into `src/lib/explainers/data/`:
+
+- `<name>.json`: the clip the page loads.
+- `<name>.golden.json`: the real Python logic's output on the clip. `pnpm test` checks the TypeScript port in `src/lib/explainers/blinker.ts` against it step by step, and fails if a clip has no golden file.
+
+`blinker-delay.sample.json` is synthetic and shows a "Sample data" banner. The post that uses it stays `draft: true` until a real clip replaces it.
 
 ## Share preview images
 

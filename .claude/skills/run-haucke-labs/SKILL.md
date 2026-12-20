@@ -84,7 +84,7 @@ EOF
 lsof -ti:8787 -sTCP:LISTEN | xargs -r kill
 ```
 
-There is no unit test suite. CI runs `pnpm check` and `pnpm build`.
+`pnpm test` runs the Vitest unit tests (`src/**/*.test.ts`). CI runs `pnpm check` and `pnpm build`.
 
 ## Gotchas
 

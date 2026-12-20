@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Seo from '#lib/components/Seo.svelte';
+	import { explainers } from '#lib/explainers/mount.ts';
 	import { tagSlug } from '#lib/blog.ts';
 	import { formatDate } from '#lib/github.ts';
 	import { AUTHOR, SITE_URL } from '#lib/site.ts';
@@ -44,7 +45,7 @@
 		{/if}
 	</header>
 
-	<div class="prose">
+	<div class="prose" {@attach explainers(post.slug)}>
 		{@html post.html}
 	</div>
 </article>
