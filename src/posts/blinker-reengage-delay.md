@@ -3,7 +3,7 @@ title: Watching the post-blinker delay on a real drive
 date: 2026-12-20
 description: An interactive replay of a slow turn from my car, with sunnypilot's blinker pause logic running in your browser on the recorded data.
 tags: [openpilot, Python, TypeScript, Svelte]
-draft: true
+draft: false
 ---
 
 sunnypilot can pause steering assist while the turn signal is on below a set speed, so the car doesn't fight you through a turn. When the signal turns off, steering assist used to come back right away. That's often mid-turn, with the wheel still turned and the car not yet pointing down the new road. I added a setting that waits a few seconds after the signal turns off before steering assist resumes, and it was merged into sunnypilot.
