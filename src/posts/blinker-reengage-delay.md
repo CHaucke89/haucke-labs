@@ -10,7 +10,7 @@ sunnypilot can pause steering assist while the turn signal is on below a set spe
 
 That's easier to see than to describe, so here is a turn from my own car. Drag across the chart to step through it, and move the sliders to see what other settings would have done.
 
-<div data-explainer="blinker-delay" data-clip="blinker-delay.sample">
+<div data-explainer="blinker-delay" data-clip="blinker-delay">
 <p><em>This interactive chart needs JavaScript.</em></p>
 </div>
 
