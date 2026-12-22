@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Drive log viewer demo · Haucke Labs</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta
+			name="description"
+			content="A working demo of cloudypilot's drive log viewer: engagement timeline, disengagements, errors and steering charts from a recorded drive."
+		/>
+		<meta name="theme-color" content="#f9f9f9" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)" />
+		<link rel="canonical" href="https://hauckelabs.dev/drive-viewer/" />
+		<link rel="icon" href="/apple-touch-icon.png" />
+		<link rel="stylesheet" href="viewer/drives.css" />
+		<style>
+			#about {
+				max-width: 960px;
+				margin: 0 auto;
+				padding: 16px 16px 0;
+			}
+			#about p {
+				margin: 4px 0;
+				max-width: 44rem;
+			}
+			/* Links to parts of the device that aren't in the demo. */
+			#app a[href='/'],
+			#app a[href='#tuning'] {
+				display: none;
+			}
+		</style>
+		<!-- The viewer's files are unmodified copies, so its API client is swapped out here. -->
+		<script type="importmap">
+			{ "imports": { "./viewer/util.js": "./saved-api.js" } }
+		</script>
+	</head>
+	<body>
+		<header id="about">
+			<a class="nav muted" href="/projects/cloudypilot">‹ cloudypilot on Haucke Labs</a>
+			<p>
+				This is the drive log viewer built into cloudypilot, running on a saved drive. Select the
+				disengagement at 3:02 to see the driver take over in the steering charts.
+			</p>
+			<p class="muted">
+				The drive is a Tesla Model Y from comma.ai's public test data, not my car. On a real device,
+				the viewer reads the car's own logs over the local network.
+			</p>
+		</header>
+		<main id="app"><noscript>The viewer needs JavaScript.</noscript></main>
+		<script type="module" src="viewer/drives.js"></script>
+	</body>
+</html>

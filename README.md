@@ -28,6 +28,7 @@ pnpm deploy     # build and deploy with wrangler
 - `src/lib/server/session.ts`, `src/routes/auth/`, `src/routes/guestbook/`, `migrations/`: GitHub and Google sign-in and the guestbook (see below).
 - `src/lib/server/ask.ts`, `src/routes/ask/`, `src/routes/api/ask/`, `scripts/readmes.ts`: the "Ask about my work" assistant (see below).
 - `src/lib/explainers/`, `src/lib/components/TimeSeries.svelte`: interactive explainers built from drive-log clips (see below).
+- `static/drive-viewer/`, `scripts/capture-drive-demo.py`: the drive log viewer demo (see below).
 - `angular-guestbook/`, `react-guestbook/`: the Angular and React versions of the guestbook, each a pnpm workspace package (see below).
 
 ## Blog
@@ -223,6 +224,24 @@ Clips come from cloudypilot's extractor (`openpilot/cloudypilot/tools/explainers
 - `<name>.golden.json`: the real Python logic's output on the clip. `pnpm test` checks the TypeScript port in `src/lib/explainers/blinker.ts` against it step by step, and fails if a clip has no golden file.
 
 `blinker-delay.sample.json` is synthetic and shows a "Sample data" banner. The post that uses it stays `draft: true` until a real clip replaces it.
+
+## Drive log viewer demo (`/drive-viewer/`)
+
+cloudypilot's drive log viewer, running on saved API responses instead of a car. It's plain static files, so `pnpm dev` only serves it at `/drive-viewer/index.html`.
+
+- `viewer/`: unmodified copies of the viewer's JavaScript and CSS. To update them, copy `*.js` and `drives.css` from `openpilot/cloudypilot/system/drive_logs/static/` in cloudypilot.
+- `saved-api.js`: replaces the viewer's `api()` function with one that reads `data/`. An import map in `index.html` swaps it in, so the viewer's files don't need changing.
+- `data/`: the saved responses, currently one drive from comma.ai's public test data.
+
+To save a different drive, put its `<drive>--<segment>` folders in a folder of their own and run this from a built cloudypilot checkout:
+
+```sh
+python <haucke-labs>/scripts/capture-drive-demo.py <folder>
+```
+
+Then delete the old drive from `data/`, and update the link in `src/lib/projects.ts` and the text in `static/drive-viewer/index.html`.
+
+**Only use public drives.** The script saves everything the viewer shows, including the start time, drive ID and error logs, and speed plus steering can be pieced together into a rough path. A drive from my own car would need those removed and its start and end cut off first.
 
 ## Share preview images
 

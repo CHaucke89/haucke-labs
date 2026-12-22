@@ -8,6 +8,8 @@ export type Project = {
 	highlights: string[];
 	tech: string[];
 	repo: string;
+	/** A page on this site where visitors can try part of the project. */
+	demo?: { href: string; label: string };
 	role: string;
 	problem: string[];
 	built: string[];
@@ -26,10 +28,12 @@ export const projects: Project[] = [
 			'Post-blinker lateral re-engage delay, later merged upstream into sunnypilot',
 			'Soft reboot that restarts the software stack without a hardware reset',
 			'Built-in remote UI streamer, toggled from developer settings',
+			'Drive log viewer with steering charts, disengagements and errors, and a demo to try here',
 			'Self-hosted installer at installer.hauckelabs.dev'
 		],
 		tech: ['Python', 'C++', 'raylib', 'Linux', 'GitHub Actions'],
 		repo: 'https://github.com/CHaucke89/cloudypilot',
+		demo: { href: '/drive-viewer/index.html#000002d8--5850d3ea5c', label: 'Try the drive log viewer' },
 		role: 'Sole maintainer of the fork',
 		problem: [
 			'openpilot and sunnypilot run on a dedicated device mounted in the car and handle steering and speed control on supported vehicles. They’re built for thousands of drivers, so a few settings I wanted for my own car didn’t exist, and some everyday tasks, like restarting the software, were clumsier than they needed to be.',
@@ -38,7 +42,8 @@ export const projects: Project[] = [
 		built: [
 			'cloudypilot adds its own layer on top of sunnypilot. Most of my changes live in a separate cloudypilot package that hooks into upstream code at a few clear points, so syncing with upstream stays manageable.',
 			'Features include a fixed steering-ratio override in place of the learned value, a configurable low-voltage shutdown threshold, a soft reboot that restarts the software without the hardware-reset prompt, and a home screen that shows the active model and branch. The post-blinker re-engage delay I wrote was accepted into sunnypilot itself.',
-			'It also ships with my remote UI streamer built in, so the car’s screen can be viewed and controlled from a phone or laptop on the same network. Builds come from a GitHub Actions workflow on a self-hosted runner, and anyone can install the fork from installer.hauckelabs.dev.'
+			'It also ships with my remote UI streamer built in, so the car’s screen can be viewed and controlled from a phone or laptop on the same network. Builds come from a GitHub Actions workflow on a self-hosted runner, and anyone can install the fork from installer.hauckelabs.dev.',
+			'The same server has a drive log viewer. It reads the logs on the device and shows when the system was engaged, why it disengaged, any errors, and how closely the car followed the requested steering. It’s new, and so far I’ve only tested it on recorded logs. The demo on this site runs the same viewer code on a drive from comma.ai’s public test data.'
 		],
 		challenges: [
 			{
