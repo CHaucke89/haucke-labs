@@ -16,6 +16,7 @@ export const GET: RequestHandler = () => {
 		'/guestbook/react',
 		'/ask',
 		'/about',
+		'/drive-viewer/',
 		...projects.map((p) => `/projects/${p.slug}`),
 		...posts.map((p) => `/blog/${p.slug}`),
 		...tags.map((t) => `/blog/tags/${t.slug}`)

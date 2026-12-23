@@ -59,7 +59,12 @@
 				</dd>
 			</div>
 		</dl>
-		<a class="button" href={project.repo}>View source on GitHub</a>
+		<div class="actions">
+			{#if project.demo}
+				<a class="button" href={project.demo.href}>{project.demo.label}</a>
+			{/if}
+			<a class="button" href={project.repo}>View source on GitHub</a>
+		</div>
 	</header>
 
 	<section aria-labelledby="problem">
@@ -165,6 +170,11 @@
 		border-radius: 999px;
 		background: var(--accent-soft);
 		color: var(--accent);
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
 	}
 	.button {
 		display: inline-block;
