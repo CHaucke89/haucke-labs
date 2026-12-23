@@ -4,6 +4,10 @@ LAB_INGEST_TOKEN=dev-token-change-me
 CAMERA_URL=
 CAMERA_ACCESS_CLIENT_ID=
 CAMERA_ACCESS_CLIENT_SECRET=
+# Drive log viewer on the comma: the tunnel hostname and an Access service token.
+COMMA_URL=
+COMMA_ACCESS_CLIENT_ID=
+COMMA_ACCESS_CLIENT_SECRET=
 # Sign in with GitHub: a separate OAuth App whose callback is http://localhost:5173/auth/github/callback.
 GITHUB_CLIENT_ID=
 GITHUB_CLIENT_SECRET=
