@@ -25,6 +25,7 @@ pnpm deploy     # build and deploy with wrangler
 - `src/routes/about/+page.svelte`: the About page.
 - `src/posts/`: the blog posts, one Markdown file each (see below).
 - `src/lib/lab.ts`, `src/routes/lab/`, `src/routes/api/lab/`: the live lab dashboard (see below).
+- `src/lib/comma.ts`, `src/lib/server/comma.ts`, `src/routes/comma/`: private access to the log viewer in my car (see below).
 - `src/lib/server/session.ts`, `src/routes/auth/`, `src/routes/guestbook/`, `migrations/`: GitHub and Google sign-in and the guestbook (see below).
 - `src/lib/server/ask.ts`, `src/routes/ask/`, `src/routes/api/ask/`, `scripts/readmes.ts`: the "Ask about my work" assistant (see below).
 - `src/lib/explainers/`, `src/lib/components/TimeSeries.svelte`: interactive explainers built from drive-log clips (see below).
@@ -136,6 +137,39 @@ curl -sI "https://printer.hauckelabs.dev/?action=snapshot" \
 ```
 
 A `200` with `content-type: image/jpeg` means the Worker will get through; a `302` to `cloudflareaccess.com` means the policy doesn't include the token.
+
+## Drive logs from the car (`/comma`)
+
+`/comma` opens the drive log viewer running on my comma 3X, for my GitHub account only. The viewer has no login of its own and shares port 8081 with Remote UI, which can tap the screen, so three things stand in front of it:
+
+1. **Sign-in**: the Worker checks that the session belongs to the GitHub user id in `src/lib/comma.ts`.
+2. **Allowed paths**: the Worker only forwards `GET` requests for the viewer's own files and API. The tunnel only accepts `/drives` too.
+3. **Access**: the tunnel hostname only answers the Worker's service token, as with the printer camera.
+
+`/comma` shows why the viewer can't be reached (offline, token refused, not set up) and, while the comma is offline, checks again every 30 seconds. `/comma/drives/` is the viewer itself.
+
+One-time setup, in this order so the hostname is never reachable without Access:
+
+1. **Fixed address**: give the comma a DHCP reservation on the router, and turn on Remote UI in its developer settings.
+2. **Service token**: Zero Trust → Access controls → Service credentials → create a token.
+3. **Access application**: Zero Trust → Access controls → Applications. Add a self-hosted application for `comma.hauckelabs.dev` with one policy, action *Service Auth*, that includes the token.
+4. **Tunnel**: Networking → Tunnels → the existing tunnel → Routes. Add a published application for `comma.hauckelabs.dev`, with path `^/drives/` and service `http://<comma LAN IP>:8081`.
+5. **Worker secrets**:
+
+   ```sh
+   pnpm exec wrangler secret put COMMA_URL                  # https://comma.hauckelabs.dev/
+   pnpm exec wrangler secret put COMMA_ACCESS_CLIENT_ID
+   pnpm exec wrangler secret put COMMA_ACCESS_CLIENT_SECRET
+   ```
+
+Check it from a shell. Without the token both must be refused; with the token the first gives `200` and the second `404`:
+
+```sh
+curl -sI https://comma.hauckelabs.dev/drives/ -H "CF-Access-Client-Id: <id>" -H "CF-Access-Client-Secret: <secret>"
+curl -sI https://comma.hauckelabs.dev/ -H "CF-Access-Client-Id: <id>" -H "CF-Access-Client-Secret: <secret>"
+```
+
+The tunnel runs at home, so the comma is only reachable while it's on the home network.
 
 ## Sign in with GitHub or Google and the guestbook (`/guestbook`)
 
