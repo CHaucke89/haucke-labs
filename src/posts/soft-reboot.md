@@ -58,7 +58,7 @@ The problem with that was the tmux session would not always come back up; runnin
   
 ## What worked: a bind mount over the touch count
 
-If I can't change the real file, I can change what the boot logic sees. Every time the software launches, `/etc/mtab` is checked for an existing bind mount of the fake `touch_count`, with its presence indicating a soft reboot has been triggered. If none is found (like after a standard reboot), then it checks for `/data/touch_count`, creating it if not found. Finally, the bind mount. When a soft reboot happens, the reset check reads my fake file, sees zero touches, and moves on.
+If I can't change the real file, I can change what the boot logic sees. Every time the software launches, `/etc/mtab` is checked for an existing bind mount of the fake `touch_count`. If it exists, that means we're in the middle of a soft reboot and can continue booting. If none is found, such as after a standard reboot, it then checks for `/data/touch_count`, creating it if not found. Finally, the bind mount. When a soft reboot happens, the reset check reads my fake file, sees zero touches, and moves on.
 
 ```bash
 TOUCH_COUNT="/sys/class/input/input2/device/touch_count"
@@ -79,14 +79,14 @@ function override_touch_count {
 override_touch_count
 ```
 
-And the soft_reboot() function itself is now back to it's original, much simpler form:
+And the soft_reboot() function itself is now just the `systemctl` call:
 
 ```python
   def soft_reboot(self, reason=None):
     subprocess.check_output(["sudo", "systemctl", "restart", "comma"])
 ```
     
-The nice part is how safe this is. A bind mount lives in memory, so a full hardware reboot clears it. After a hard reboot, the real touch count is visible again and the tap-to-reset gesture during boot still works exactly as AGNOS intended. The workaround only applies when I'm soft rebooting and disappears when it shouldn't be there.
+The nice part is how safe this is. A bind mount will not persist after a full reboot. After rebooting, the real touch count is visible again and the tap-to-reset gesture during boot still works exactly as AGNOS intended. The workaround only applies when soft reboots are initiated and disappears otherwise.
 
 ## Other approaches I considered
 
