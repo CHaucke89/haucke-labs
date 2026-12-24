@@ -142,10 +142,10 @@
 	}
 	.count.over,
 	.error {
-		color: #f85149;
+		color: var(--error);
 	}
 	.saved {
-		color: #3fb950;
+		color: var(--ok);
 	}
 	button,
 	.signin {
