@@ -184,8 +184,8 @@
 		background: var(--muted);
 	}
 	[data-status='live'] .dot {
-		background: #3fb950;
-		box-shadow: 0 0 0 3px rgb(63 185 80 / 0.25);
+		background: var(--ok);
+		box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent);
 	}
 	[data-status='stale'] .dot {
 		background: var(--accent);

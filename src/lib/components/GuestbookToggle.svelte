@@ -35,6 +35,6 @@
 	}
 	a[aria-current='page'] {
 		color: var(--accent);
-		background: var(--accent-soft);
+		background: linear-gradient(var(--accent-soft), var(--accent-soft)), var(--bg);
 	}
 </style>

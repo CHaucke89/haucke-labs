@@ -40,12 +40,12 @@ const marked = new Marked({
 		if (token.type !== 'code') return;
 		(token as HighlightedCode).html = await codeToHtml(token.text, {
 			lang: token.lang in bundledLanguages ? token.lang : 'text',
-			themes: { light: 'github-light', dark: 'github-dark' },
+			themes: { light: 'github-light', dark: 'nord' },
 			defaultColor: false,
 			// The stock colors for these are under 4.5:1 on the code background.
 			colorReplacements: {
 				'github-light': { '#6a737d': '#59636e', '#d73a49': '#cf222e', '#e36209': '#c2410c' },
-				'github-dark': { '#6a737d': '#9aa5b1' }
+				nord: { '#616e88': '#b4bccb', '#81a1c1': '#9db7d1', '#b48ead': '#c9a9c3', '#bf616a': '#e39aa1', '#d08770': '#e0a490', '#5e81ac': '#9db7d1' }
 			}
 		});
 	},

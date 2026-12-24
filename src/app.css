@@ -1,13 +1,16 @@
 :root {
-	--bg: #0d1117;
-	--surface: #161b22;
-	--border: #2a313c;
-	--text: #e6edf3;
-	--muted: #9aa5b1;
-	--accent: #fb923c;
-	--accent-soft: rgb(251 146 60 / 0.12);
-	--store: #a371f7;
-	--store-soft: rgb(163 113 247 / 0.12);
+	/* Nord. --muted and --error are lightened from the stock palette to reach 4.5:1 on --surface. */
+	--bg: #2e3440;
+	--surface: #3b4252;
+	--border: #4c566a;
+	--text: #eceff4;
+	--muted: #b4bccb;
+	--accent: #88c0d0;
+	--accent-soft: rgb(136 192 208 / 0.12);
+	--store: #b48ead;
+	--store-soft: rgb(180 142 173 / 0.12);
+	--ok: #a3be8c;
+	--error: #e39aa1;
 	--mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
 	--sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 	color-scheme: light dark;
@@ -24,6 +27,8 @@
 		--accent-soft: rgb(194 65 12 / 0.08);
 		--store: #8250df;
 		--store-soft: rgb(130 80 223 / 0.08);
+		--ok: #3fb950;
+		--error: #f85149;
 	}
 }
 
@@ -72,6 +77,10 @@ p {
 code,
 .mono {
 	font-family: var(--mono);
+}
+
+::placeholder {
+	color: var(--muted);
 }
 
 .container {

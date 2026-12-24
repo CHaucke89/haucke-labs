@@ -249,7 +249,7 @@
 	}
 	.count.over,
 	.error {
-		color: #f85149;
+		color: var(--error);
 	}
 	button {
 		padding: 0.45rem 1rem;
