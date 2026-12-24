@@ -72,6 +72,7 @@
 		font-size: 0.75rem;
 		padding: 0.15rem 0.55rem;
 		border-radius: 999px;
+		border: 1px solid color-mix(in oklab, var(--accent) 30%, transparent);
 		background: linear-gradient(var(--accent-soft), var(--accent-soft)), var(--bg);
 		text-decoration: none;
 	}

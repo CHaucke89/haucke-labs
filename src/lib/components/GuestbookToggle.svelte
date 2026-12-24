@@ -27,6 +27,7 @@
 		padding: 0.3rem 0.9rem;
 		color: var(--muted);
 		text-decoration: none;
+		border: 1px solid transparent;
 		border-radius: 999px;
 		font-size: 0.9rem;
 	}
@@ -35,6 +36,7 @@
 	}
 	a[aria-current='page'] {
 		color: var(--accent);
+		border-color: color-mix(in oklab, var(--accent) 30%, transparent);
 		background: linear-gradient(var(--accent-soft), var(--accent-soft)), var(--bg);
 	}
 </style>
