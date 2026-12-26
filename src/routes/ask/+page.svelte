@@ -156,15 +156,9 @@
 		padding-block: 2rem;
 		max-width: 42rem;
 	}
-	h1 {
-		font-size: clamp(2rem, 5vw, 2.75rem);
-	}
-	.lede {
-		font-size: 1.2rem;
-	}
 	.note {
 		color: var(--muted);
-		font-size: 0.9rem;
+		font-size: var(--size-s);
 	}
 	.suggestions ul {
 		list-style: none;
@@ -224,7 +218,7 @@
 	}
 	.count {
 		color: var(--muted);
-		font-size: 0.85rem;
+		font-size: var(--size-s);
 		margin-right: auto;
 	}
 	.count.over,

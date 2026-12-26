@@ -5,6 +5,7 @@
 	import Logo from '#lib/components/Logo.svelte';
 	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
+	import { WORDMARK } from '#lib/wordmark.ts';
 	import { AUTHOR, GITHUB_URL, LINKEDIN_URL, SITE_NAME, SOURCE_URL } from '#lib/site.ts';
 	import type { LayoutProps } from './$types';
 
@@ -48,7 +49,13 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="container">
-	<a class="brand mono tap" href="/"><Logo /><span>haucke<span class="accent">labs</span></span></a>
+	<a class="brand tap" href="/">
+		<Logo />
+		<svg class="wordmark" viewBox={WORDMARK.viewBox} role="img" aria-label="hauckelabs">
+			<path d={WORDMARK.haucke} />
+			<path class="accent" d={WORDMARK.labs} />
+		</svg>
+	</a>
 	<button
 		type="button"
 		class="menu button tap"
@@ -110,7 +117,6 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.55rem;
-		font-weight: 700;
 		font-size: 1.1rem;
 		color: var(--text);
 		text-decoration: none;
@@ -118,8 +124,12 @@
 	.brand:hover {
 		color: var(--accent);
 	}
-	.brand .accent {
-		color: var(--accent);
+	.wordmark {
+		height: 0.78em;
+		fill: currentColor;
+	}
+	.wordmark .accent {
+		fill: var(--accent);
 	}
 	.menu {
 		display: none;
@@ -187,7 +197,7 @@
 		padding-block: 2rem;
 		border-top: 1px solid var(--border);
 		color: var(--muted);
-		font-size: 0.875rem;
+		font-size: var(--size-s);
 	}
 	footer p {
 		margin: 0;

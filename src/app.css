@@ -11,9 +11,15 @@
 	--store: #b48ead;
 	--store-soft: rgb(180 142 173 / 0.12);
 	--ok: #a3be8c;
+	--warn: #ebcb8b;
 	--error: #e39aa1;
 	/* Edges of form fields need 3:1, which --border doesn't reach. */
 	--field: #94a0b8;
+	--size-xs: 0.75rem;
+	--size-s: 0.875rem;
+	--size-m: 1.2rem;
+	--size-l: 1.5rem;
+	--size-xl: clamp(2rem, 5vw, 2.75rem);
 	--radius-s: 4px;
 	--radius: 8px;
 	--radius-l: 12px;
@@ -34,6 +40,7 @@
 		--store: #8250df;
 		--store-soft: rgb(130 80 223 / 0.08);
 		--ok: #1a7f37;
+		--warn: #9a6700;
 		--error: #cf222e;
 		--field: #7d8590;
 	}
@@ -136,7 +143,7 @@ textarea {
 
 .button.small {
 	padding: 0.35rem 0.8rem;
-	font-size: 0.875rem;
+	font-size: var(--size-s);
 	font-weight: 400;
 }
 
@@ -163,7 +170,7 @@ textarea:focus-visible {
 .segmented > * {
 	padding: 0.3rem 0.9rem;
 	font: inherit;
-	font-size: 0.9rem;
+	font-size: var(--size-s);
 	color: var(--muted);
 	text-decoration: none;
 	background: none;
@@ -205,6 +212,23 @@ h2,
 h3 {
 	line-height: 1.2;
 	text-wrap: balance;
+}
+
+h1 {
+	font-size: var(--size-xl);
+}
+
+h2 {
+	font-size: var(--size-l);
+}
+
+h3,
+.lede {
+	font-size: var(--size-m);
+}
+
+.lede {
+	max-width: 42rem;
 }
 
 p {

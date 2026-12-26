@@ -93,7 +93,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.25rem 1rem;
-		font-size: 0.85rem;
+		font-size: var(--size-s);
 		color: var(--muted);
 	}
 	.stats li {

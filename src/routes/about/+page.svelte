@@ -12,7 +12,6 @@
 <article>
 	<h1>About me</h1>
 
-	<!-- DRAFT BIO: replace with your own words. -->
 	<p class="lede">
 		I’m Chris. I’m pivoting into full-time software engineering, and I learn best by jumping in and building
 		things I actually use.
@@ -59,12 +58,6 @@
 	article {
 		max-width: 42rem;
 		padding-block: 2rem;
-	}
-	h1 {
-		font-size: clamp(2rem, 5vw, 2.75rem);
-	}
-	.lede {
-		font-size: 1.2rem;
 	}
 	h2 {
 		margin-top: 2.5rem;

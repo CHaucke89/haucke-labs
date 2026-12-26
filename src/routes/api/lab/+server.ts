@@ -3,7 +3,7 @@ import { error, json } from '@sveltejs/kit';
 import { KV_KEY, parseReadings, type Snapshot } from '#lib/lab.ts';
 import type { RequestHandler } from './$types';
 
-// Runs on the Worker per request; the rest of the site is prerendered.
+// Overrides the root layout's default.
 export const prerender = false;
 
 const MAX_BODY_BYTES = 16 * 1024;

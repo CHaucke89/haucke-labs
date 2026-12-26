@@ -2,6 +2,7 @@
 	import ArchitectureDiagram from '#lib/components/ArchitectureDiagram.svelte';
 	import RepoStats from '#lib/components/RepoStats.svelte';
 	import Seo from '#lib/components/Seo.svelte';
+	import ThemedImage from '#lib/components/ThemedImage.svelte';
 	import { diagrams } from '#lib/diagrams.ts';
 	import { repoName } from '#lib/github.ts';
 	import { AUTHOR } from '#lib/site.ts';
@@ -62,11 +63,7 @@
 			<div>
 				<dt>Stack</dt>
 				<dd>
-					<ul class="tech" role="list">
-						{#each project.tech as t (t)}
-							<li>{t}</li>
-						{/each}
-					</ul>
+					{project.tech.join(', ')}
 				</dd>
 			</div>
 		</dl>
@@ -81,10 +78,7 @@
 	{#if project.lead.kind === 'image'}
 		{@const { src, dark, width, height, alt, caption } = project.lead}
 		<figure class="lead">
-			<picture>
-				{#if dark}<source srcset={dark} media="(prefers-color-scheme: dark)" />{/if}
-				<img {src} {width} {height} {alt} fetchpriority="high" />
-			</picture>
+			<ThemedImage {src} {dark} {width} {height} {alt} fetchpriority="high" />
 			<figcaption>{caption}</figcaption>
 		</figure>
 	{:else if project.lead.kind === 'diagram'}
@@ -157,11 +151,10 @@
 		color: var(--text);
 	}
 	h1 {
-		font-size: clamp(2rem, 5vw, 2.75rem);
 		margin: 1.5rem 0 0.5rem;
 	}
 	.tagline {
-		font-size: 1.2rem;
+		font-size: var(--size-m);
 		color: var(--muted);
 		margin-top: 0;
 	}
@@ -180,25 +173,10 @@
 	}
 	dt {
 		color: var(--muted);
-		font-size: 0.875rem;
+		font-size: var(--size-s);
 	}
 	dd {
 		margin: 0;
-	}
-	.tech {
-		list-style: none;
-		padding: 0;
-		margin: 0;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.4rem;
-	}
-	.tech li {
-		font-size: 0.75rem;
-		padding: 0.15rem 0.55rem;
-		border-radius: 999px;
-		border: 1px solid var(--border);
-		color: var(--muted);
 	}
 	.actions {
 		display: flex;
@@ -208,16 +186,13 @@
 	.lead {
 		margin: 2.5rem 0 0;
 	}
-	.lead img {
-		display: block;
-		width: 100%;
-		height: auto;
+	.lead :global(img) {
 		border: 1px solid var(--border);
 		border-radius: var(--radius);
 	}
 	.lead figcaption {
 		margin-top: 0.6rem;
-		font-size: 0.9rem;
+		font-size: var(--size-s);
 		color: var(--muted);
 	}
 	.live {
@@ -243,9 +218,6 @@
 	section {
 		margin-top: 3rem;
 	}
-	h2 {
-		font-size: 1.4rem;
-	}
 	.wide {
 		width: var(--wide);
 	}
@@ -261,7 +233,7 @@
 	}
 	.challenge h3 {
 		margin: 0 0 0.5rem;
-		font-size: 1.05rem;
+		font-size: var(--size-m);
 	}
 	.challenge p {
 		margin: 0;

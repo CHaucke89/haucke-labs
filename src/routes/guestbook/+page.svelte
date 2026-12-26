@@ -102,13 +102,6 @@
 	section {
 		padding-block: 2rem;
 	}
-	h1 {
-		font-size: clamp(2rem, 5vw, 2.75rem);
-	}
-	.lede {
-		font-size: 1.2rem;
-		max-width: 42rem;
-	}
 	form {
 		display: flex;
 		flex-direction: column;
@@ -123,7 +116,7 @@
 	}
 	.count {
 		color: var(--muted);
-		font-size: 0.85rem;
+		font-size: var(--size-s);
 		margin-right: auto;
 	}
 	.count.over,
@@ -157,7 +150,7 @@
 	.meta .via,
 	.meta time {
 		color: var(--muted);
-		font-size: 0.85rem;
+		font-size: var(--size-s);
 	}
 	.message {
 		margin: 0.25rem 0 0;

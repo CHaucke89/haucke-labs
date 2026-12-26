@@ -115,6 +115,6 @@
 		gap: 1rem;
 		margin-top: 0.5rem;
 		color: var(--muted);
-		font-size: 0.9rem;
+		font-size: var(--size-s);
 	}
 </style>

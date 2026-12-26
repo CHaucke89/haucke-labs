@@ -41,12 +41,7 @@
 		color: var(--muted);
 	}
 	h1 {
-		font-size: clamp(1.75rem, 5vw, 2.5rem);
 		margin: 1rem 0;
-	}
-	.lede {
-		color: var(--muted);
-		font-size: 1.1rem;
 	}
 	.links {
 		display: flex;

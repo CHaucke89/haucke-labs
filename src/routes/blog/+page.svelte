@@ -30,11 +30,4 @@
 		max-width: 46rem;
 		padding-block: 2rem;
 	}
-	h1 {
-		font-size: clamp(2rem, 5vw, 2.75rem);
-	}
-	.lede {
-		font-size: 1.15rem;
-		color: var(--muted);
-	}
 </style>

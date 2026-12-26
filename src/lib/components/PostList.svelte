@@ -40,7 +40,7 @@
 	}
 	h2 {
 		margin: 0;
-		font-size: 1.25rem;
+		font-size: var(--size-m);
 	}
 	.title {
 		color: var(--text);
@@ -51,7 +51,7 @@
 	}
 	.meta {
 		margin: 0.35rem 0 0;
-		font-size: 0.85rem;
+		font-size: var(--size-s);
 		color: var(--muted);
 	}
 	.list > li > p:not(.meta) {
@@ -76,7 +76,7 @@
 	}
 	.tags span {
 		display: block;
-		font-size: 0.75rem;
+		font-size: var(--size-xs);
 		padding: 0.15rem 0.55rem;
 		border-radius: 999px;
 		border: 1px solid color-mix(in oklab, var(--accent) 30%, transparent);

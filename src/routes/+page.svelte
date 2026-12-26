@@ -2,6 +2,7 @@
 	import DiagramThumb from '#lib/components/DiagramThumb.svelte';
 	import RepoStats from '#lib/components/RepoStats.svelte';
 	import Seo from '#lib/components/Seo.svelte';
+	import ThemedImage from '#lib/components/ThemedImage.svelte';
 	import { diagrams } from '#lib/diagrams.ts';
 	import { repoName } from '#lib/github.ts';
 	import { projects } from '#lib/projects.ts';
@@ -42,38 +43,34 @@
 
 <section aria-labelledby="projects-heading">
 	<h2 id="projects-heading">Projects</h2>
-	<ul class="grid" role="list">
+	<ul class="projects" role="list">
 		{#each projects as project (project.slug)}
+			{@const { slug, name, lead } = project}
 			<li>
-				<article class="card">
-					<a class="preview" href="/projects/{project.slug}" tabindex="-1" aria-hidden="true">
-						<DiagramThumb diagram={diagrams[project.slug]} />
-					</a>
-					<div class="body">
-						<h3><a class="title" href="/projects/{project.slug}">{project.name}</a></h3>
-						<p class="tagline">{project.tagline}</p>
-						<p>{project.summary}</p>
-						<ul class="highlights">
-							{#each project.highlights as h (h)}
-								<li>{h}</li>
-							{/each}
-						</ul>
-						<ul class="tech" role="list" aria-label="Technologies">
-							{#each project.tech as t (t)}
-								<li>{t}</li>
-							{/each}
-						</ul>
-						<RepoStats repo={repoName(project.repo)} initial={data.stats[project.slug]} />
-						<p class="actions">
-							<a class="tap" href="/projects/{project.slug}"
-								>Read more<span class="visually-hidden"> about {project.name}</span> →</a
-							>
-							<a class="muted tap" href={project.repo}
-								>Source<span class="visually-hidden"> for {project.name}</span></a
-							>
-						</p>
-					</div>
-				</article>
+				<a class="preview" href="/projects/{slug}" tabindex="-1" aria-hidden="true">
+					{#if lead.kind === 'image'}
+						<ThemedImage src={lead.src} dark={lead.dark} width={lead.width} height={lead.height} alt="" />
+					{:else}
+						<DiagramThumb diagram={diagrams[slug]} />
+					{/if}
+				</a>
+				<div class="body">
+					<h3><a class="title" href="/projects/{slug}">{name}</a></h3>
+					<p class="tagline">{project.tagline}</p>
+					<ul class="highlights">
+						{#each project.highlights.slice(0, 3) as h (h)}
+							<li>{h}</li>
+						{/each}
+					</ul>
+					<p class="tech"><span class="visually-hidden">Technologies: </span>{project.tech.join(', ')}</p>
+					<RepoStats repo={repoName(project.repo)} initial={data.stats[slug]} />
+					<p class="actions">
+						<a class="tap" href="/projects/{slug}">How {name} works</a>
+						<a class="muted tap" href={project.repo}
+							><span>Source on GitHub<span class="visually-hidden"> for {name}</span></span></a
+						>
+					</p>
+				</div>
 			</li>
 		{/each}
 	</ul>
@@ -107,15 +104,10 @@
 	.eyebrow {
 		color: var(--muted);
 		margin: 0 0 0.75rem;
-		font-size: 0.95rem;
+		font-size: var(--size-s);
 	}
 	h1 {
-		font-size: clamp(2rem, 5vw, 3rem);
 		margin: 0 0 1.25rem;
-	}
-	.lede {
-		font-size: 1.15rem;
-		color: var(--muted);
 	}
 	.buttons {
 		display: flex;
@@ -123,29 +115,35 @@
 		flex-wrap: wrap;
 		margin: 2rem 0 0;
 	}
-	h2 {
-		font-size: 1.5rem;
-	}
-	.grid {
+	.projects {
 		list-style: none;
 		padding: 0;
+		margin: 0;
+	}
+	.projects > li {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-		gap: 1.5rem;
+		gap: 1.25rem 2.5rem;
+		padding-block: 2.5rem;
+		border-top: 1px solid var(--border);
 	}
-	.grid > li {
-		display: flex;
+	.projects > li:first-child {
+		padding-top: 0;
+		border-top: 0;
 	}
-	.card {
-		flex: 1;
-		display: flex;
-		flex-direction: column;
+	@media (width >= 48rem) {
+		.projects > li:not(:first-child) {
+			grid-template-columns: 22rem 1fr;
+			align-items: start;
+		}
+	}
+	.preview {
+		display: block;
 		overflow: hidden;
-		background: var(--surface);
+		background: var(--bg);
 		border: 1px solid var(--border);
-		border-radius: var(--radius-l);
+		border-radius: var(--radius);
 	}
-	.card:has(a[href^='/']:hover) :global(.edge) {
+	.projects > li:has(a[href^='/']:hover) :global(.edge) {
 		animation: flow 0.8s linear infinite;
 	}
 	@keyframes flow {
@@ -153,50 +151,27 @@
 			stroke-dashoffset: -18;
 		}
 	}
-	.preview {
-		display: block;
-		aspect-ratio: 2 / 1;
-		padding: 0.75rem;
-		border-bottom: 1px solid var(--border);
-		background: var(--bg);
-	}
-	.body {
-		flex: 1;
-		display: flex;
-		flex-direction: column;
-		padding: 1.5rem;
-	}
-	.card h3 {
+	h3 {
 		margin: 0;
-		font-size: 1.25rem;
+	}
+	li:first-child h3 {
+		font-size: var(--size-l);
 	}
 	.tagline {
-		color: var(--muted);
 		margin: 0.35rem 0 0;
-		font-size: 0.95rem;
 	}
 	.highlights {
+		margin-block: 0.75rem;
 		padding-left: 1.1rem;
 		color: var(--muted);
-		font-size: 0.925rem;
 	}
 	.highlights li + li {
 		margin-top: 0.35rem;
 	}
 	.tech {
-		list-style: none;
-		padding: 0;
-		margin: 0.5rem 0 1rem;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.4rem;
-	}
-	.tech li {
-		font-size: 0.75rem;
-		padding: 0.15rem 0.55rem;
-		border-radius: 999px;
-		border: 1px solid var(--border);
+		margin: 0 0 0.25rem;
 		color: var(--muted);
+		font-size: var(--size-s);
 	}
 	.title {
 		color: var(--text);
@@ -206,17 +181,17 @@
 		color: var(--accent);
 	}
 	.actions {
-		margin: auto 0 0;
-		padding-top: 1rem;
 		display: flex;
-		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 0.25rem 1.5rem;
+		margin: 0.75rem 0 0;
 		font-weight: 600;
 	}
 	.actions .muted {
 		color: var(--muted);
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.card:has(a[href^='/']:hover) :global(.edge) {
+		.projects > li:has(a[href^='/']:hover) :global(.edge) {
 			animation: none;
 		}
 	}

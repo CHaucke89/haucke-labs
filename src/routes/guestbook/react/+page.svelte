@@ -26,11 +26,4 @@
 	section {
 		padding-block: 2rem;
 	}
-	h1 {
-		font-size: clamp(2rem, 5vw, 2.75rem);
-	}
-	.lede {
-		font-size: 1.2rem;
-		max-width: 42rem;
-	}
 </style>

@@ -253,12 +253,12 @@
 	}
 	.caption {
 		color: var(--muted);
-		font-size: 0.925rem;
+		font-size: var(--size-s);
 	}
 	.scroll-hint {
 		display: none;
 		margin: 0 0 0.5rem;
-		font-size: 0.8rem;
+		font-size: var(--size-s);
 		color: var(--muted);
 	}
 	/* The SVG never shrinks below 640px, so narrower panels scroll. */
@@ -404,7 +404,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.5rem 1.25rem;
-		font-size: 0.8rem;
+		font-size: var(--size-s);
 		color: var(--muted);
 	}
 	.legend li {
@@ -441,7 +441,7 @@
 		padding-top: 0.75rem;
 	}
 	.as-text summary {
-		font-size: 0.9rem;
+		font-size: var(--size-s);
 		color: var(--muted);
 		inline-size: fit-content;
 	}
@@ -454,14 +454,14 @@
 	}
 	.as-text p {
 		margin: 0;
-		font-size: 0.925rem;
+		font-size: var(--size-s);
 	}
 	.as-text .kind {
 		color: var(--muted);
-		font-size: 0.8rem;
+		font-size: var(--size-s);
 	}
 	.as-text .sub {
-		font-size: 0.8rem;
+		font-size: var(--size-s);
 		color: var(--muted);
 	}
 	@media (prefers-reduced-motion: reduce) {

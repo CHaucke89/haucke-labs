@@ -27,7 +27,6 @@
 		color: var(--text);
 	}
 	h1 {
-		font-size: clamp(2rem, 5vw, 2.75rem);
 		margin: 1.5rem 0 0.5rem;
 	}
 	.accent {
