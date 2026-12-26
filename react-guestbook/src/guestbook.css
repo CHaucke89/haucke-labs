@@ -67,9 +67,23 @@ button.secondary {
 	background: transparent;
 	border-color: var(--border);
 }
+button:active:not(:disabled),
+a:active {
+	opacity: 0.65;
+}
 button:disabled {
 	opacity: 0.5;
 	cursor: not-allowed;
+}
+@media (pointer: coarse) {
+	button,
+	.signin {
+		min-height: 2.75rem;
+	}
+	.signin {
+		display: inline-flex;
+		align-items: center;
+	}
 }
 .entries {
 	list-style: none;

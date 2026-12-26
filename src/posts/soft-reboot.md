@@ -5,8 +5,6 @@ description: How the emergence of one convenient openpilot feature broke one of 
 tags: [openpilot, Linux, Python, Bash]
 ---
 
-# Building a Soft Reboot for My openpilot Fork (and the Unexpected Headache it Caused)
-
 ## Why I wanted a soft reboot
 
 I maintain cloudypilot, my personal fork of sunnypilot/openpilot primarily geared toward HKG angle steering vehicles. When actively developing on the device, a full hardware reboot is a pain for two reasons: it takes a while, and it kills any SSH session you have open. I wanted a way to restart the software quickly without dropping my connection, and a way to quickly restart openpilot while in the car, if needed.

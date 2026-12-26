@@ -136,7 +136,7 @@
 
 	<div class="units" role="group" aria-label="Temperature unit">
 		{#each ['°F', '°C'] as const as u (u)}
-			<button type="button" class="mono" aria-pressed={unit === u} onclick={() => setUnit(u)}>
+			<button type="button" class="mono tap" aria-pressed={unit === u} onclick={() => setUnit(u)}>
 				{u}
 			</button>
 		{/each}

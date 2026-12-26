@@ -201,7 +201,7 @@
 	</ul>
 
 	<details class="as-text">
-		<summary>Read the diagram as text</summary>
+		<summary class="tap">Read the diagram as text</summary>
 		<ul role="list">
 			{#each diagram.nodes as n (n.id)}
 				{@const place = placement(n)}
@@ -277,6 +277,17 @@
 		min-width: 640px;
 		height: auto;
 		font-family: var(--sans);
+	}
+	/* Wide enough that each component is a 44px touch target. */
+	@media (pointer: coarse) {
+		svg {
+			min-width: 780px;
+		}
+		@container (width < 780px) {
+			.scroll-hint {
+				display: block;
+			}
+		}
 	}
 	.group rect {
 		fill: none;
@@ -371,6 +382,9 @@
 	.node.active rect,
 	.node.pinned rect {
 		stroke-width: 3;
+	}
+	.node:active {
+		opacity: 0.65;
 	}
 	.node:focus-visible rect {
 		stroke: var(--text);

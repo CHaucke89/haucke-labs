@@ -23,8 +23,8 @@
 		{/if}
 	</p>
 	<p class="links">
-		<a href="/">See all projects</a>
-		<a href="/about">About me</a>
+		<a class="tap" href="/">See all projects</a>
+		<a class="tap" href="/about">About me</a>
 	</p>
 </section>
 

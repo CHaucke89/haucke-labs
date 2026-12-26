@@ -60,6 +60,17 @@ export function simulateBlinkerPause(
 	return { paused, timer };
 }
 
+/**
+ * Whether steering assist could have been on at each step. The car's own blinker pause counts as
+ * available, or a shorter simulated delay could never resume before the car did.
+ */
+export function assistAvailable(clip: BlinkerClip): boolean[] {
+	const { paused } = simulateBlinkerPause(clip, clip.recorded, 1 / clip.hz);
+	// The car reports the resume one sample after the logic ends the pause.
+	const byBlinker = (i: number) => clip.recorded.enabled && (paused[i] || (paused[i - 1] ?? false));
+	return clip.enabled.map((e, i) => e === 1 || clip.latActive[i] === 1 || byBlinker(i));
+}
+
 export type Resume = {
 	/** Index where the turn signal went off. */
 	blinkerOff: number;

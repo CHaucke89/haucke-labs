@@ -10,7 +10,7 @@
 
 <nav aria-label="Guestbook version">
 	{#each versions as v (v.id)}
-		<a href={v.href} aria-current={v.id === current ? 'page' : undefined}>{v.label}</a>
+		<a class="tap" href={v.href} aria-current={v.id === current ? 'page' : undefined}>{v.label}</a>
 	{/each}
 </nav>
 

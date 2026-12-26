@@ -171,7 +171,7 @@ export const projects: Project[] = [
 		name: 'hauckelabs.dev',
 		tagline: 'This site: a mostly static portfolio with a live window into my homelab',
 		summary:
-			'The site you’re reading. It’s prerendered and served from Cloudflare’s edge, with a few routes that run on a Worker to show live readings from Home Assistant and a stream from my 3D printer’s camera.',
+			'The site you’re reading. Most pages are prerendered and served from Cloudflare’s edge. A Worker runs the live parts: Home Assistant readings, my 3D printer’s camera, a guestbook and an assistant that answers questions about my work.',
 		highlights: [
 			'SvelteKit prerendered to static pages, with only the live routes running per request',
 			'Home Assistant pushes readings to an authenticated endpoint that validates and stores them in KV',
@@ -187,7 +187,7 @@ export const projects: Project[] = [
 		],
 		built: [
 			'The site is built with SvelteKit and TypeScript and deployed to Cloudflare Workers. Every page that doesn’t change between visits is prerendered at build time, so most requests are just static files from the nearest Cloudflare location. Pushing to master triggers Workers Builds, which builds and deploys automatically.',
-			'The Lab page is the exception. Every five minutes Home Assistant pushes a snapshot of chosen sensor readings to an API route on the Worker, which checks a bearer token, validates every field and stores the result in Workers KV. The Lab page reads that snapshot on each request and refreshes itself every 30 seconds.',
+			'The Lab page runs on the Worker instead. Every five minutes Home Assistant pushes a snapshot of chosen sensor readings to an API route on the Worker, which checks a bearer token, validates every field and stores the result in Workers KV. The Lab page reads that snapshot on each request and refreshes itself every 30 seconds.',
 			'The printer camera lives on my home network behind a Cloudflare Tunnel protected by Cloudflare Access. The Worker holds an Access service token, fetches snapshots or the live MJPEG stream on the visitor’s behalf, and passes the bytes straight through.',
 			'Project pages pull live GitHub stats, and their architecture diagrams are defined as data and drawn as interactive SVG. Link preview images are rendered from HTML with headless Chrome.'
 		],
@@ -202,7 +202,7 @@ export const projects: Project[] = [
 			},
 			{
 				title: 'Static where possible, live where it matters',
-				body: 'Only three routes run per request. GitHub stats are baked in at build time and refreshed in the browser, so a rate-limited build still produces a working page. The Lab page’s data requests are never cached, so its 30-second refresh always gets fresh readings.'
+				body: 'Only what has to be live runs per request, such as the Lab page, sign-in, the guestbook and the Ask assistant. GitHub stats are baked in at build time and refreshed in the browser, so a rate-limited build still produces a working page. The Lab page’s data requests are never cached, so its 30-second refresh always gets fresh readings.'
 			}
 		],
 		learned: [

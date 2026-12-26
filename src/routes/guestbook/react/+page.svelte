@@ -1,17 +1,7 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
-	import Seo from '#lib/components/Seo.svelte';
+	import EmbeddedGuestbook from '#lib/components/EmbeddedGuestbook.svelte';
 	import GuestbookToggle from '#lib/components/GuestbookToggle.svelte';
-
-	// Added at runtime so Vite doesn't try to bundle the separately built React app. Later
-	// client-side visits reuse the <hl-react-guestbook> element it already defined.
-	onMount(() => {
-		if (customElements.get('hl-react-guestbook')) return;
-		const script = document.createElement('script');
-		script.type = 'module';
-		script.src = '/react-guestbook/main.js';
-		document.head.appendChild(script);
-	});
+	import Seo from '#lib/components/Seo.svelte';
 </script>
 
 <Seo
@@ -29,10 +19,7 @@
 		<GuestbookToggle current="react" />
 	</header>
 
-	<hl-react-guestbook></hl-react-guestbook>
-	<noscript>
-		<p>This version needs JavaScript. <a href="/guestbook">The Svelte version</a> works without it.</p>
-	</noscript>
+	<EmbeddedGuestbook tag="hl-react-guestbook" src="/react-guestbook/main.js" name="React" />
 </section>
 
 <style>

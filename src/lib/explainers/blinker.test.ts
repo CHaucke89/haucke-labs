@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { resumes, simulateBlinkerPause, type BlinkerClip } from './blinker.ts';
+import { assistAvailable, resumes, simulateBlinkerPause, type BlinkerClip } from './blinker.ts';
 
 type Golden = {
 	explainer: string;
@@ -38,6 +38,33 @@ describe.each(Object.entries(clips))('%s', (path, clip) => {
 			);
 			expect(port.paused.map(Number), `delay ${reengageDelay} s`).toEqual(paused);
 		}
+	});
+});
+
+describe('assistAvailable', () => {
+	const pausedDrive: BlinkerClip = {
+		version: 1,
+		explainer: 'blinker-delay',
+		hz: 1,
+		commit: null,
+		recorded: { enabled: true, minSpeed: 20, reengageDelay: 2, isMetric: false },
+		t: [0, 1, 2, 3, 4, 5],
+		vEgo: Array(6).fill(5),
+		steeringAngleDeg: Array(6).fill(0),
+		leftBlinker: [0, 1, 0, 0, 0, 0],
+		rightBlinker: Array(6).fill(0),
+		steeringPressed: Array(6).fill(0),
+		enabled: Array(6).fill(0),
+		latActive: [1, 0, 0, 0, 1, 0]
+	};
+
+	it('counts the car’s own blinker pause, but not other times assist was off', () => {
+		expect(assistAvailable(pausedDrive)).toEqual([true, true, true, true, true, false]);
+	});
+
+	it('ignores the blinker pause when the setting was off', () => {
+		const off = { ...pausedDrive, recorded: { ...pausedDrive.recorded, enabled: false } };
+		expect(assistAvailable(off)).toEqual([true, false, false, false, true, false]);
 	});
 });
 

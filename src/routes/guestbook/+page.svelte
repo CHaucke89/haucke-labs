@@ -56,9 +56,9 @@
 				{#if form?.error}<span class="error" role="alert">{form.error}</span>{/if}
 				{#if form?.saved}<span class="saved" role="status">Saved. Thanks!</span>{/if}
 				{#if data.mine}
-					<button type="submit" formaction="?/delete" class="secondary" disabled={saving}>Delete</button>
+					<button type="submit" formaction="?/delete" class="secondary tap" disabled={saving}>Delete</button>
 				{/if}
-				<button type="submit" disabled={saving || length === 0 || length > MAX_MESSAGE}>
+				<button type="submit" class="tap" disabled={saving || length === 0 || length > MAX_MESSAGE}>
 					{data.mine ? 'Update' : 'Sign'}
 				</button>
 			</div>
@@ -67,7 +67,7 @@
 		<p>Sign in to leave a note:</p>
 		<div class="row">
 			{#each PROVIDER_IDS as id (id)}
-				<a class="signin" href={loginUrl(id, '/guestbook')} data-sveltekit-reload>
+				<a class="signin tap" href={loginUrl(id, '/guestbook')} data-sveltekit-reload>
 					Sign in with {PROVIDERS[id]}
 				</a>
 			{/each}
@@ -157,9 +157,6 @@
 		border-radius: 0.5rem;
 		cursor: pointer;
 		text-decoration: none;
-	}
-	.signin {
-		display: inline-block;
 	}
 	button.secondary {
 		color: var(--muted);
