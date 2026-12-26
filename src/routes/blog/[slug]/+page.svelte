@@ -33,13 +33,13 @@
 
 	<header>
 		<h1>{post.title}</h1>
-		<p class="meta mono">
+		<p class="meta">
 			<time datetime={post.date}>{formatDate(post.date)}</time> · {post.minutes} min read
 		</p>
 		{#if post.tags.length}
 			<ul class="tags" role="list" aria-label="Tags">
 				{#each post.tags as tag (tag)}
-					<li><a class="mono tap" href="/blog/tags/{tagSlug(tag)}"><span>{tag}</span></a></li>
+					<li><a class="tap" href="/blog/tags/{tagSlug(tag)}"><span>{tag}</span></a></li>
 				{/each}
 			</ul>
 		{/if}
@@ -101,6 +101,40 @@
 		margin-top: 2.5rem;
 	}
 	.prose :global {
+		[data-explainer] {
+			margin-block: 2rem;
+		}
+		[data-explainer] > p {
+			margin: 0;
+		}
+		@media (scripting: none) {
+			[data-explainer] > p {
+				display: none;
+			}
+		}
+		/* Holds the chart's place until it loads, so the text below doesn't jump. Measured heights. */
+		@media (scripting: enabled) {
+			[data-explainer='blinker-delay']:not([data-ready]) {
+				--extra: 0px;
+				min-height: calc(var(--height) + var(--extra));
+				--height: 900px;
+				@media (pointer: coarse) {
+					--extra: 60px;
+				}
+				@media (width < 680px) {
+					--height: 1070px;
+				}
+				@media (width < 600px) {
+					--height: 1200px;
+				}
+				@media (width < 480px) {
+					--height: 1310px;
+				}
+				@media (width < 430px) {
+					--height: 1560px;
+				}
+			}
+		}
 		h2 {
 			margin-top: 2.5rem;
 			font-size: 1.4rem;
@@ -119,12 +153,12 @@
 		img {
 			max-width: 100%;
 			height: auto;
-			border-radius: 8px;
+			border-radius: var(--radius);
 		}
 		blockquote {
 			margin-inline: 0;
 			padding: 0.1rem 1.25rem;
-			border-left: 3px solid var(--accent);
+			border-left: 3px solid var(--border);
 			color: var(--muted);
 		}
 		hr {
@@ -148,14 +182,14 @@
 			padding: 0.15em 0.4em;
 			background: var(--surface);
 			border: 1px solid var(--border);
-			border-radius: 4px;
+			border-radius: var(--radius-s);
 		}
 		pre {
 			padding: 1rem 1.25rem;
 			overflow-x: auto;
 			background: var(--surface);
 			border: 1px solid var(--border);
-			border-radius: 8px;
+			border-radius: var(--radius);
 			font-size: 0.875rem;
 			line-height: 1.55;
 			tab-size: 2;

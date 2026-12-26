@@ -51,7 +51,7 @@
 	<a class="brand mono tap" href="/"><Logo /><span>haucke<span class="accent">labs</span></span></a>
 	<button
 		type="button"
-		class="menu tap"
+		class="menu button tap"
 		aria-expanded={menuOpen}
 		aria-controls="main-nav"
 		bind:this={menuButton}
@@ -93,7 +93,7 @@
 		padding: 0.5rem 1rem;
 		background: var(--surface);
 		border: 1px solid var(--border);
-		border-radius: 6px;
+		border-radius: var(--radius);
 	}
 	.skip:focus {
 		top: 1rem;
@@ -115,23 +115,14 @@
 		color: var(--text);
 		text-decoration: none;
 	}
+	.brand:hover {
+		color: var(--accent);
+	}
 	.brand .accent {
 		color: var(--accent);
 	}
 	.menu {
 		display: none;
-		padding: 0.45rem 1rem;
-		font: inherit;
-		font-weight: 600;
-		color: var(--text);
-		background: var(--surface);
-		border: 1px solid var(--border);
-		border-radius: 8px;
-		cursor: pointer;
-	}
-	.menu:focus-visible {
-		outline: 2px solid var(--accent);
-		outline-offset: 2px;
 	}
 	nav {
 		display: flex;

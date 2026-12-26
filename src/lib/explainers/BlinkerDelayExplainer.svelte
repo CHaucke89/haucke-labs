@@ -158,7 +158,7 @@
 		</label>
 		<button
 			type="button"
-			class="tap"
+			class="button small tap"
 			onclick={reset}
 			disabled={delay === recorded.reengageDelay && minSpeed === recorded.minSpeed}
 		>
@@ -204,11 +204,11 @@
 
 <style>
 	.explainer {
-		margin: 2rem 0;
+		margin: 0;
 		padding: 1.25rem;
 		background: var(--surface);
 		border: 1px solid var(--border);
-		border-radius: 12px;
+		border-radius: var(--radius-l);
 	}
 	figcaption {
 		display: grid;
@@ -225,7 +225,7 @@
 	.synthetic {
 		margin: 0 0 1rem;
 		padding: 0.6rem 0.9rem;
-		border-radius: 8px;
+		border-radius: var(--radius);
 		border: 1px dashed var(--accent);
 		background: var(--accent-soft);
 		font-size: 0.9rem;
@@ -255,34 +255,15 @@
 			height: 2.75rem;
 		}
 	}
-	.controls button {
-		font: inherit;
-		font-size: 0.8rem;
-		padding: 0.3rem 0.8rem;
-		border-radius: 999px;
-		border: 1px solid var(--border);
-		background: var(--bg);
-		color: var(--text);
-		cursor: pointer;
-	}
-	.controls button:disabled {
-		color: var(--muted);
-		cursor: default;
-	}
 	.story {
 		min-height: 3em;
 		margin: 1rem 0;
-		padding: 0.75rem 1rem;
-		border-radius: 8px;
-		background: var(--bg);
-		border: 1px solid var(--border);
 	}
 	.as-text {
 		margin-top: 1rem;
 		font-size: 0.9rem;
 	}
 	.as-text summary {
-		cursor: pointer;
 		color: var(--muted);
 	}
 	.footnote {

@@ -34,11 +34,14 @@ export function explainers(_key: string): Attachment<HTMLElement> {
 					.then(({ Explainer, data }) => {
 						if (cancelled) return;
 						el.replaceChildren();
+						el.dataset.ready = '';
 						mounted.push(mount(Explainer, { target: el, props: { clip: data as never } }));
 					})
 					.catch((err) => {
 						console.error(err);
-						if (!cancelled) el.textContent = 'This interactive chart failed to load.';
+						if (cancelled) return;
+						el.dataset.ready = '';
+						el.textContent = 'This interactive chart failed to load.';
 					});
 			}
 		});

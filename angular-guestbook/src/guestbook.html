@@ -27,7 +27,7 @@
 				(input)="draft.set(box.value)"
 			></textarea>
 			<div class="row">
-				<span class="count mono" [class.over]="length() > max">{{ length() }}/{{ max }}</span>
+				<span class="count" [class.over]="length() > max">{{ length() }}/{{ max }}</span>
 				@if (st && 'error' in st) {
 					<span class="error" role="alert">{{ st.error }}</span>
 				}

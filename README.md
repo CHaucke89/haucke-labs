@@ -19,6 +19,7 @@ pnpm deploy     # build and deploy with wrangler
 
 ## Where things live
 
+- `DESIGN.md`: the design direction (color, type, shape, motion) and the reasons for it.
 - `src/lib/projects.ts`: the project write-ups (summary, the problem, what I built, the hard parts, what I learned).
 - `src/lib/diagrams.ts`: the architecture diagrams, as plain data (nodes, edges and groups in SVG coordinates). `src/lib/components/ArchitectureDiagram.svelte` draws them and builds the "Read the diagram as text" version from the same data.
 - `src/lib/site.ts`: the site URL, name and profile links used in page metadata.

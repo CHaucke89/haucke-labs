@@ -9,14 +9,14 @@
 	{#each posts as post (post.slug)}
 		<li>
 			<h2><a class="title" href="/blog/{post.slug}">{post.title}</a></h2>
-			<p class="meta mono">
+			<p class="meta">
 				<time datetime={post.date}>{formatDate(post.date)}</time> · {post.minutes} min read
 			</p>
 			<p>{post.description}</p>
 			{#if post.tags.length}
 				<ul class="tags" role="list" aria-label="Tags">
 					{#each post.tags as tag (tag)}
-						<li><a class="mono tap" href="/blog/tags/{tagSlug(tag)}"><span>{tag}</span></a></li>
+						<li><a class="tap" href="/blog/tags/{tagSlug(tag)}"><span>{tag}</span></a></li>
 					{/each}
 				</ul>
 			{/if}
@@ -36,8 +36,7 @@
 		padding: 1.25rem 1.5rem;
 		background: var(--surface);
 		border: 1px solid var(--border);
-		border-left: 3px solid var(--accent);
-		border-radius: 8px;
+		border-radius: var(--radius);
 	}
 	h2 {
 		margin: 0;

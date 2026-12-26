@@ -193,7 +193,7 @@
 
 <div class="timeseries">
 	<div class="toolbar">
-		<button type="button" class="play tap" onclick={() => (playing = !playing)} aria-pressed={playing}>
+		<button type="button" class="button small tap" onclick={() => (playing = !playing)} aria-pressed={playing}>
 			{playing ? 'Pause' : 'Play'}
 		</button>
 		<span class="time mono" aria-hidden="true">{t[cursor]?.toFixed(2)} s</span>
@@ -309,19 +309,7 @@
 		gap: 0.5rem 0.9rem;
 		margin-bottom: 0.5rem;
 	}
-	.play {
-		font: inherit;
-		font-size: 0.85rem;
-		padding: 0.25rem 0.8rem;
-		border-radius: 999px;
-		border: 1px solid var(--border);
-		background: var(--bg);
-		color: var(--text);
-		cursor: pointer;
-	}
-	.play:hover {
-		border-color: var(--accent);
-	}
+
 	.time {
 		font-size: 0.85rem;
 		min-width: 4.5rem;
@@ -337,7 +325,7 @@
 		font-family: var(--sans);
 		touch-action: pan-y;
 		cursor: ew-resize;
-		border-radius: 6px;
+		border-radius: var(--radius);
 	}
 	svg:focus-visible {
 		outline: 2px solid var(--accent);

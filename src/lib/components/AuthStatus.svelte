@@ -72,7 +72,7 @@
 		list-style: none;
 		background: var(--surface);
 		border: 1px solid var(--border);
-		border-radius: 0.5rem;
+		border-radius: var(--radius);
 	}
 	ul a {
 		display: block;

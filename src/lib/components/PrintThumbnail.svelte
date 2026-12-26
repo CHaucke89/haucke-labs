@@ -22,7 +22,7 @@
 			/>
 		{/if}
 	</div>
-	<figcaption class="mono">Now printing</figcaption>
+	<figcaption>Now printing</figcaption>
 </figure>
 
 <style>
@@ -35,7 +35,7 @@
 		aspect-ratio: 1;
 		background: var(--surface);
 		border: 1px solid var(--border);
-		border-radius: 0.5rem;
+		border-radius: var(--radius);
 		overflow: hidden;
 	}
 	img {

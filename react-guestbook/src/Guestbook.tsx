@@ -126,7 +126,7 @@ function NoteForm({ user, mine, status, saving, dispatch }: NoteFormProps) {
 				onChange={(e) => setDraft(e.target.value)}
 			/>
 			<div className="row">
-				<span className={`count mono${length > MAX_MESSAGE ? ' over' : ''}`}>
+				<span className={`count${length > MAX_MESSAGE ? ' over' : ''}`}>
 					{length}/{MAX_MESSAGE}
 				</span>
 				{status && 'error' in status && (

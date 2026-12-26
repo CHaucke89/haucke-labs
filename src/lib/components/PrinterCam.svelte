@@ -56,18 +56,18 @@
 			/>
 		{/if}
 		{#if status !== 'ok'}
-			<p class="overlay mono" role="status">
+			<p class="overlay" role="status">
 				{status === 'loading' ? 'Connecting to the printer…' : 'Camera offline'}
 			</p>
 		{/if}
 	</div>
 	<figcaption>
-		<span class="mono">
+		<span>
 			{live ? `Live · stops after ${LIVE_MS / 60_000} min` : `Snapshot every ${SNAPSHOT_MS / 1000} s`}
 		</span>
 		<button
 			type="button"
-			class="tap"
+			class="button small tap"
 			aria-pressed={live}
 			onclick={() => (live = !live)}
 			disabled={status === 'offline'}
@@ -88,7 +88,7 @@
 		aspect-ratio: 4 / 3;
 		background: var(--surface);
 		border: 1px solid var(--border);
-		border-radius: 0.5rem;
+		border-radius: var(--radius);
 		overflow: hidden;
 	}
 	img {
@@ -116,21 +116,5 @@
 		margin-top: 0.5rem;
 		color: var(--muted);
 		font-size: 0.9rem;
-	}
-	button {
-		font: inherit;
-		padding: 0.35rem 0.8rem;
-		color: var(--text);
-		background: var(--surface);
-		border: 1px solid var(--border);
-		border-radius: 0.4rem;
-		cursor: pointer;
-	}
-	button:hover:not(:disabled) {
-		border-color: var(--accent);
-	}
-	button:disabled {
-		opacity: 0.5;
-		cursor: not-allowed;
 	}
 </style>

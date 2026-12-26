@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { edgeGeometry, nodeRect, type Diagram } from '#lib/diagrams.ts';
 
-	let { diagram }: { diagram: Diagram } = $props();
+	let { diagram, outline = false }: { diagram: Diagram; outline?: boolean } = $props();
 
 	let byId = $derived(new Map(diagram.nodes.map((n) => [n.id, n])));
 	let edges = $derived(diagram.edges.map((e) => ({ ...e, d: edgeGeometry(e, byId).d })));
@@ -9,6 +9,7 @@
 
 <svg
 	class="thumb"
+	class:outline
 	viewBox="-20 -20 {diagram.width + 40} {diagram.height + 40}"
 	preserveAspectRatio="xMidYMid meet"
 	aria-hidden="true"
@@ -65,5 +66,9 @@
 	}
 	.node.external {
 		stroke-dasharray: 10 6;
+	}
+	.outline :is(.node, .edge, .group) {
+		fill: none;
+		stroke: var(--border);
 	}
 </style>

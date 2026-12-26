@@ -29,6 +29,17 @@
 	jsonLd={sourceCode}
 />
 
+{#snippet architecture()}
+	{#if diagram}
+		<section aria-labelledby="architecture" class="wide">
+			<h2 id="architecture">How it fits together</h2>
+			{#key project.slug}
+				<ArchitectureDiagram {diagram} id="diagram-{project.slug}" />
+			{/key}
+		</section>
+	{/if}
+{/snippet}
+
 <article>
 	<p class="back"><a class="tap" href="/">← All projects</a></p>
 
@@ -53,7 +64,7 @@
 				<dd>
 					<ul class="tech" role="list">
 						{#each project.tech as t (t)}
-							<li class="mono">{t}</li>
+							<li>{t}</li>
 						{/each}
 					</ul>
 				</dd>
@@ -66,6 +77,28 @@
 			<a class="button tap" href={project.repo}>View source on GitHub</a>
 		</div>
 	</header>
+
+	{#if project.lead.kind === 'image'}
+		{@const { src, dark, width, height, alt, caption } = project.lead}
+		<figure class="lead">
+			<picture>
+				{#if dark}<source srcset={dark} media="(prefers-color-scheme: dark)" />{/if}
+				<img {src} {width} {height} {alt} fetchpriority="high" />
+			</picture>
+			<figcaption>{caption}</figcaption>
+		</figure>
+	{:else if project.lead.kind === 'diagram'}
+		{@render architecture()}
+	{:else}
+		<section aria-labelledby="live">
+			<h2 id="live">{project.lead.title}</h2>
+			<ul class="live" role="list">
+				{#each project.lead.items as item (item.href)}
+					<li><a class="tap" href={item.href}>{item.label}</a> <span>{item.body}</span></li>
+				{/each}
+			</ul>
+		</section>
+	{/if}
 
 	<section aria-labelledby="problem">
 		<h2 id="problem">The problem</h2>
@@ -81,14 +114,7 @@
 		{/each}
 	</section>
 
-	{#if diagram}
-		<section aria-labelledby="architecture" class="wide">
-			<h2 id="architecture">How it fits together</h2>
-			{#key project.slug}
-				<ArchitectureDiagram {diagram} id="diagram-{project.slug}" />
-			{/key}
-		</section>
-	{/if}
+	{#if project.lead.kind !== 'diagram'}{@render architecture()}{/if}
 
 	<section aria-labelledby="challenges">
 		<h2 id="challenges">The hard parts</h2>
@@ -136,7 +162,7 @@
 	}
 	.tagline {
 		font-size: 1.2rem;
-		color: var(--accent);
+		color: var(--muted);
 		margin-top: 0;
 	}
 	.meta {
@@ -171,26 +197,48 @@
 		font-size: 0.75rem;
 		padding: 0.15rem 0.55rem;
 		border-radius: 999px;
-		background: var(--accent-soft);
-		color: var(--accent);
+		border: 1px solid var(--border);
+		color: var(--muted);
 	}
 	.actions {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.75rem;
 	}
-	.button {
-		display: inline-block;
-		padding: 0.55rem 1rem;
+	.lead {
+		margin: 2.5rem 0 0;
+	}
+	.lead img {
+		display: block;
+		width: 100%;
+		height: auto;
 		border: 1px solid var(--border);
-		border-radius: 8px;
-		background: var(--surface);
-		color: var(--text);
-		text-decoration: none;
+		border-radius: var(--radius);
+	}
+	.lead figcaption {
+		margin-top: 0.6rem;
+		font-size: 0.9rem;
+		color: var(--muted);
+	}
+	.live {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+	.live li {
+		display: grid;
+		grid-template-columns: 7rem 1fr;
+		align-items: baseline;
+		padding-block: 0.6rem;
+		border-bottom: 1px solid var(--border);
+	}
+	.live a {
+		justify-self: start;
+		justify-content: flex-start;
 		font-weight: 600;
 	}
-	.button:hover {
-		border-color: var(--accent);
+	.live span {
+		color: var(--muted);
 	}
 	section {
 		margin-top: 3rem;
@@ -209,8 +257,7 @@
 		padding: 1.25rem 1.5rem;
 		background: var(--surface);
 		border: 1px solid var(--border);
-		border-left: 3px solid var(--accent);
-		border-radius: 8px;
+		border-radius: var(--radius);
 	}
 	.challenge h3 {
 		margin: 0 0 0.5rem;
