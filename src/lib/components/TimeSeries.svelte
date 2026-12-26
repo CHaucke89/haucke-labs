@@ -311,11 +311,11 @@
 	}
 
 	.time {
-		font-size: 0.85rem;
+		font-size: var(--size-s);
 		min-width: 4.5rem;
 	}
 	.hint {
-		font-size: 0.8rem;
+		font-size: var(--size-s);
 		color: var(--muted);
 	}
 	svg {
@@ -424,11 +424,11 @@
 		min-width: 0;
 	}
 	.readout dt {
-		font-size: 0.75rem;
+		font-size: var(--size-xs);
 		color: var(--muted);
 	}
 	.readout dd {
 		margin: 0;
-		font-size: 0.9rem;
+		font-size: var(--size-s);
 	}
 </style>

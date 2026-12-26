@@ -38,7 +38,7 @@ a:focus-visible {
 }
 .count {
 	color: var(--muted);
-	font-size: 0.85rem;
+	font-size: var(--size-s);
 	margin-right: auto;
 }
 .count.over,
@@ -139,7 +139,7 @@ button:disabled {
 .meta .via,
 .meta time {
 	color: var(--muted);
-	font-size: 0.85rem;
+	font-size: var(--size-s);
 }
 .message {
 	margin: 0.25rem 0 0;

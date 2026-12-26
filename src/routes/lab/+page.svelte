@@ -168,19 +168,12 @@
 	section {
 		padding-block: 2rem;
 	}
-	h1 {
-		font-size: clamp(2rem, 5vw, 2.75rem);
-	}
-	.lede {
-		font-size: 1.2rem;
-		max-width: 42rem;
-	}
 	.status {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.5rem;
 		color: var(--muted);
-		font-size: 0.9rem;
+		font-size: var(--size-s);
 	}
 	.dot {
 		width: 0.6rem;
@@ -190,10 +183,9 @@
 	}
 	[data-status='live'] .dot {
 		background: var(--ok);
-		box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent);
 	}
 	[data-status='stale'] .dot {
-		background: var(--accent);
+		background: var(--warn);
 	}
 	.printer {
 		display: flex;
@@ -211,7 +203,7 @@
 	}
 	h2 {
 		margin: 0;
-		font-size: 1.1rem;
+		font-size: var(--size-m);
 		color: var(--muted);
 	}
 	.grid {
@@ -232,14 +224,14 @@
 	}
 	.label {
 		color: var(--muted);
-		font-size: 0.9rem;
+		font-size: var(--size-s);
 	}
 	.value {
-		font-size: 1.5rem;
+		font-size: var(--size-l);
 	}
 	.value small {
 		margin-left: 0.2rem;
-		font-size: 0.9rem;
+		font-size: var(--size-s);
 		color: var(--muted);
 	}
 	.empty {

@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { projects } from '../src/lib/projects.ts';
+import { WORDMARK } from '../src/lib/wordmark.ts';
 import { ogImagePath, readPost } from './posts.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -15,11 +16,11 @@ const posts = readdirSync(postsDir)
 	.filter((f) => f.endsWith('.md'))
 	.map((f) => readPost(readFileSync(join(postsDir, f), 'utf8'), f));
 
-const ACCENT = '#fb923c';
-const BG = '#0d1117';
-const TEXT = '#e6edf3';
-const MUTED = '#9aa5b1';
-const MONO = "'JetBrains Mono', ui-monospace, Menlo, 'DejaVu Sans Mono', monospace";
+// The dark theme in src/app.css.
+const ACCENT = '#ffa05c';
+const BG = '#2e3440';
+const TEXT = '#eceff4';
+const MUTED = '#b4bccb';
 const SANS = "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
 
 function which(name) {
@@ -41,27 +42,26 @@ const escape = (s) =>
 // Stops lines breaking inside words like "real-time".
 const keepHyphenatedWords = (s) => s.replace(/\w+(?:-\w+)+/g, '<span class="nw">$&</span>');
 
-function card({ title, subtitle, chips, url }) {
+function card({ title, subtitle, topics, url }) {
 	return `<!doctype html><html><head><meta charset="utf-8"><style>
 	* { margin: 0; box-sizing: border-box; }
 	html, body { width: 1200px; height: 630px; overflow: hidden; }
 	body { background: ${BG}; color: ${TEXT}; font-family: ${SANS}; padding: 64px 80px 60px;
-		display: flex; flex-direction: column; border-left: 14px solid ${ACCENT}; }
-	.brand { font: 700 30px/1 ${MONO}; }
-	.brand span { color: ${ACCENT}; }
+		display: flex; flex-direction: column; }
+	.brand { align-self: flex-start; height: 24px; }
 	main { margin-block: auto; }
 	.nw { white-space: nowrap; }
 	h1 { font-size: 80px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; }
 	p { margin-top: 24px; font-size: 36px; line-height: 1.3; color: ${MUTED}; max-width: 980px; }
-	footer { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
-	ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
-	li { font: 600 22px/1 ${MONO}; color: ${ACCENT}; background: rgb(251 146 60 / 0.14);
-		padding: 10px 16px; border-radius: 999px; }
-	.url { font: 500 24px/1 ${MONO}; color: ${MUTED}; white-space: nowrap; }
+	footer { display: flex; justify-content: space-between; align-items: baseline; gap: 24px;
+		font-size: 24px; color: ${MUTED}; }
+	.url { color: ${ACCENT}; white-space: nowrap; }
 	</style></head><body>
-	<div class="brand">haucke<span>labs</span></div>
+	<svg class="brand" viewBox="${WORDMARK.viewBox}">
+		<path d="${WORDMARK.haucke}" fill="${TEXT}" /><path d="${WORDMARK.labs}" fill="${ACCENT}" />
+	</svg>
 	<main><h1>${escape(title)}</h1><p>${keepHyphenatedWords(escape(subtitle))}</p></main>
-	<footer><ul>${chips.map((c) => `<li>${escape(c)}</li>`).join('')}</ul>
+	<footer><div>${escape(topics.join(', '))}</div>
 	<div class="url">${escape(url)}</div></footer>
 	</body></html>`;
 }
@@ -83,19 +83,19 @@ const jobs = [
 			title: 'Christopher Haucke',
 			subtitle:
 				'Open source projects: driver-assistance software, real-time UI streaming and Windows deployment tooling.',
-			chips: projects.map((p) => p.name),
+			topics: projects.map((p) => p.name),
 			url: 'hauckelabs.dev'
 		})
 	},
 	...projects.map((p) => ({
 		out: join(ogDir, `${p.slug}.png`),
 		size: '1200,630',
-		html: card({ title: p.name, subtitle: p.tagline, chips: p.tech, url: 'hauckelabs.dev' })
+		html: card({ title: p.name, subtitle: p.tagline, topics: p.tech, url: 'hauckelabs.dev' })
 	})),
 	...posts.map((p) => ({
 		out: join(root, 'static', ogImagePath(p.slug)),
 		size: '1200,630',
-		html: card({ title: p.title, subtitle: p.description, chips: p.tags, url: 'hauckelabs.dev/blog' })
+		html: card({ title: p.title, subtitle: p.description, topics: p.tags, url: 'hauckelabs.dev/blog' })
 	})),
 	{ out: join(root, 'static', 'apple-touch-icon.png'), size: '180,180', html: icon() }
 ];

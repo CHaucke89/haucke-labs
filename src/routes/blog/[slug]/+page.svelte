@@ -63,12 +63,11 @@
 		color: var(--text);
 	}
 	h1 {
-		font-size: clamp(2rem, 5vw, 2.75rem);
 		margin: 1.5rem 0 0.5rem;
 	}
 	.meta {
 		margin: 0;
-		font-size: 0.9rem;
+		font-size: var(--size-s);
 		color: var(--muted);
 	}
 	.tags {
@@ -89,7 +88,7 @@
 	}
 	.tags span {
 		display: block;
-		font-size: 0.75rem;
+		font-size: var(--size-xs);
 		padding: 0.15rem 0.55rem;
 		border-radius: 999px;
 		background: var(--accent-soft);
@@ -122,26 +121,26 @@
 					--extra: 60px;
 				}
 				@media (width < 680px) {
-					--height: 1070px;
+					--height: 1120px;
 				}
 				@media (width < 600px) {
-					--height: 1200px;
+					--height: 1240px;
 				}
 				@media (width < 480px) {
-					--height: 1310px;
+					--height: 1370px;
 				}
 				@media (width < 430px) {
-					--height: 1560px;
+					--height: 1630px;
 				}
 			}
 		}
 		h2 {
 			margin-top: 2.5rem;
-			font-size: 1.4rem;
+			font-size: var(--size-l);
 		}
 		h3 {
 			margin-top: 2rem;
-			font-size: 1.15rem;
+			font-size: var(--size-m);
 		}
 		li + li {
 			margin-top: 0.35rem;
@@ -190,7 +189,7 @@
 			background: var(--surface);
 			border: 1px solid var(--border);
 			border-radius: var(--radius);
-			font-size: 0.875rem;
+			font-size: var(--size-s);
 			line-height: 1.55;
 			tab-size: 2;
 		}

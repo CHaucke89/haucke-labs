@@ -134,7 +134,7 @@
 
 <figure class="explainer">
 	<figcaption>
-		<span class="title">Post-blinker re-engage delay</span>
+		<span class="title">When does steering come back after the signal goes off?</span>
 		<span class="caption">
 			Two slow turns from a real drive. Change the settings to replay sunnypilot's blinker pause logic on it.
 		</span>
@@ -220,7 +220,7 @@
 	}
 	.caption {
 		color: var(--muted);
-		font-size: 0.925rem;
+		font-size: var(--size-s);
 	}
 	.synthetic {
 		margin: 0 0 1rem;
@@ -228,7 +228,7 @@
 		border-radius: var(--radius);
 		border: 1px dashed var(--accent);
 		background: var(--accent-soft);
-		font-size: 0.9rem;
+		font-size: var(--size-s);
 	}
 	.controls {
 		display: flex;
@@ -239,7 +239,7 @@
 	.controls label {
 		display: grid;
 		gap: 0.3rem;
-		font-size: 0.875rem;
+		font-size: var(--size-s);
 	}
 	.controls span {
 		display: flex;
@@ -261,14 +261,14 @@
 	}
 	.as-text {
 		margin-top: 1rem;
-		font-size: 0.9rem;
+		font-size: var(--size-s);
 	}
 	.as-text summary {
 		color: var(--muted);
 	}
 	.footnote {
 		margin: 1rem 0 0;
-		font-size: 0.8rem;
+		font-size: var(--size-s);
 		color: var(--muted);
 	}
 </style>

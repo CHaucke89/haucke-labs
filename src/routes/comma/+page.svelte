@@ -62,11 +62,6 @@
 		padding-block: 3rem;
 	}
 	h1 {
-		font-size: clamp(1.75rem, 5vw, 2.5rem);
 		margin: 0 0 1rem;
-	}
-	.lede {
-		color: var(--muted);
-		font-size: 1.1rem;
 	}
 </style>

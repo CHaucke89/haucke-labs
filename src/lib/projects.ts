@@ -20,6 +20,7 @@ export type Project = {
 	name: string;
 	tagline: string;
 	summary: string;
+	/** The home page shows the first three. */
 	highlights: string[];
 	tech: string[];
 	repo: string;
@@ -43,8 +44,8 @@ export const projects: Project[] = [
 		highlights: [
 			'Post-blinker lateral re-engage delay, later merged upstream into sunnypilot',
 			'Soft reboot that restarts the software stack without a hardware reset',
-			'Built-in remote UI streamer, toggled from developer settings',
 			'Drive log viewer with steering charts, disengagements and errors, and a demo to try here',
+			'Built-in remote UI streamer, toggled from developer settings',
 			'Self-hosted installer at installer.hauckelabs.dev'
 		],
 		tech: ['Python', 'C++', 'raylib', 'Linux', 'GitHub Actions'],
@@ -80,7 +81,7 @@ export const projects: Project[] = [
 				body: 'Some features touch steering control. I kept those changes narrow, left driver monitoring and engagement safety logic alone, wrote tests for new behavior like the soft reboot and the steering-ratio override, and documented the risks clearly for anyone installing the fork.'
 			},
 			{
-				title: 'Remote control without remote risk',
+				title: 'Blocking remote touch while the system is engaged',
 				body: 'Streaming the UI is harmless, but accepting remote touch input while the car is driving is not. The stream server watches openpilot’s engagement state and refuses remote input whenever the system is engaged, so the driver always has sole control.'
 			}
 		],
@@ -99,8 +100,8 @@ export const projects: Project[] = [
 		highlights: [
 			'Framebuffer capture and JPEG encoding straight from the raylib render loop',
 			'Low-overhead hand-off through POSIX shared memory with a packed binary header',
-			'Flask WebSocket server broadcasting to a canvas client, installable as a PWA',
-			'Remote touch, drag and scroll injected by patching pyray input hooks'
+			'Remote touch, drag and scroll injected by patching pyray input hooks',
+			'Flask WebSocket server broadcasting to a canvas client, installable as a PWA'
 		],
 		tech: ['Python', 'raylib', 'WebSocket', 'Shared memory', 'Unix sockets'],
 		repo: 'https://github.com/CHaucke89/op-remote-ui-raylib',
@@ -130,7 +131,6 @@ export const projects: Project[] = [
 			}
 		],
 		learned: [
-			'Inter-process communication with shared memory and Unix sockets',
 			'Reading someone else’s design closely enough to port it to a different stack',
 			'Profiling and trading off CPU, bandwidth and latency on a constrained device'
 		]
@@ -142,13 +142,13 @@ export const projects: Project[] = [
 		summary:
 			'A Windows desktop tool that turns a long manual setup checklist into a single guided app: machine configuration, user accounts, remote-access enrollment, software installs, cleanup and a QC report at the end. A saved site profile can run the whole setup in one go.',
 		highlights: [
-			'Modular PowerShell codebase: UI-free helpers, one file per tab, explicit load order',
 			'Runs a whole site setup from a site profile, restarting mid-run and carrying on after sign-in',
+			'Generates a QC report so each machine leaves in a known state',
+			'Internal tool with sensitive data, shared as a generic public version',
+			'Modular PowerShell codebase: UI-free helpers, one file per tab, explicit load order',
 			'Long jobs run in the background, so the window stays usable',
 			'Packaged into a single EXE that self-elevates through UAC',
-			'GitHub Actions build the EXE and run Pester tests on every push, scan the history for secrets, and the internal repo publishes releases on tags',
-			'Generates a QC report so each machine leaves in a known state',
-			'Internal tool with sensitive data, shared as a generic public version'
+			'GitHub Actions build the EXE and run Pester tests on every push, scan the history for secrets, and the internal repo publishes releases on tags'
 		],
 		tech: ['PowerShell', 'WinForms', 'Pester', 'GitHub Actions', 'Windows'],
 		repo: 'https://github.com/CHaucke89/deployment-toolkit',
@@ -186,18 +186,17 @@ export const projects: Project[] = [
 				body: 'Installs and status checks used to freeze the window. Now they run in their own runspaces that report back to the UI thread, and a shared guard makes sure only one installer runs at a time, since Windows can’t run two.'
 			},
 			{
-				title: 'Admin rights done right',
+				title: 'Running one utility without admin rights',
 				body: 'Most tasks need administrator rights, so the app relaunches itself elevated. One bundled utility misbehaves when elevated, so the toolkit deliberately starts that one as a normal user.'
 			},
 			{
-				title: 'Never deleting the wrong thing',
+				title: 'Protecting files during cleanup',
 				body: 'The cleanup tool removes old site data, which is risky on a production machine. It has explicit protections for files that must never be deleted, and the installer finder tells apart multiple installers that share a version number.'
 			}
 		],
 		learned: [
 			'Designing a tool around the people who use it every day',
-			'Refactoring a working script into a maintainable codebase',
-			'Automating builds and releases with CI'
+			'Refactoring a working script into a maintainable codebase'
 		]
 	},
 	{
@@ -207,10 +206,10 @@ export const projects: Project[] = [
 		summary:
 			'The site you’re reading. Most pages are prerendered and served from Cloudflare’s edge. A Worker runs the live parts: Home Assistant readings, my 3D printer’s camera, a guestbook and an assistant that answers questions about my work.',
 		highlights: [
-			'SvelteKit prerendered to static pages, with only the live routes running per request',
 			'Home Assistant pushes readings to an authenticated endpoint that validates and stores them in KV',
 			'Printer camera proxied through a Cloudflare Access service token, so it never faces the internet',
-			'Interactive architecture diagrams drawn from plain data, with a text version for screen readers'
+			'Interactive architecture diagrams drawn from plain data, with a text version for screen readers',
+			'SvelteKit prerendered to static pages, with only the live routes running per request'
 		],
 		tech: ['TypeScript', 'SvelteKit', 'Cloudflare Workers', 'Workers KV', 'Home Assistant'],
 		repo: 'https://github.com/CHaucke89/haucke-labs',
@@ -244,13 +243,12 @@ export const projects: Project[] = [
 				body: 'An image on a public page can’t log in to Cloudflare Access, so the Worker authenticates instead and the camera’s address never reaches the browser. It refuses redirects to the login page and only passes through image or MJPEG responses, so an error page can never leak through.'
 			},
 			{
-				title: 'Static where possible, live where it matters',
+				title: 'Choosing what runs on every request',
 				body: 'Only what has to be live runs per request, such as the Lab page, sign-in, the guestbook and the Ask assistant. GitHub stats are baked in at build time and refreshed in the browser, so a rate-limited build still produces a working page. The Lab page’s data requests are never cached, so its 30-second refresh always gets fresh readings.'
 			}
 		],
 		learned: [
 			'Building for edge and serverless platforms, and choosing what to render ahead of time',
-			'Treating anything that ends up on a public page as untrusted input',
 			'Making interactive visuals accessible to keyboard and screen reader users'
 		]
 	}
