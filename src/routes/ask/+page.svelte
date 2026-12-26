@@ -95,7 +95,7 @@
 			<p id="try">Try one of these:</p>
 			<ul aria-labelledby="try">
 				{#each SUGGESTIONS as s (s)}
-					<li><button type="button" class="chip tap" onclick={() => ask(s)}>{s}</button></li>
+					<li><button type="button" class="chip button small tap" onclick={() => ask(s)}>{s}</button></li>
 				{/each}
 			</ul>
 		</div>
@@ -139,14 +139,14 @@
 			{onkeydown}
 		></textarea>
 		<div class="row">
-			<span class="count mono" class:over={length > MAX_QUESTION}>{length}/{MAX_QUESTION}</span>
+			<span class="count" class:over={length > MAX_QUESTION}>{length}/{MAX_QUESTION}</span>
 			{#if turns.length && !busy}
-				<button type="button" class="secondary tap" onclick={() => (turns = [])}>Clear</button>
+				<button type="button" class="button tap" onclick={() => (turns = [])}>Clear</button>
 			{/if}
 			{#if busy}
-				<button type="button" class="secondary tap" onclick={() => controller?.abort()}>Stop</button>
+				<button type="button" class="button tap" onclick={() => controller?.abort()}>Stop</button>
 			{/if}
-			<button type="submit" class="tap" disabled={busy || length === 0 || length > MAX_QUESTION}>Ask</button>
+			<button type="submit" class="button primary tap" disabled={busy || length === 0 || length > MAX_QUESTION}>Ask</button>
 		</div>
 	</form>
 </section>
@@ -175,12 +175,6 @@
 	}
 	.chip {
 		text-align: left;
-		color: var(--text);
-		background: var(--surface);
-		border-color: var(--border);
-	}
-	.chip:hover {
-		border-color: var(--accent);
 	}
 	.log {
 		list-style: none;
@@ -194,7 +188,7 @@
 	}
 	.log li {
 		padding: 0.75rem 1rem;
-		border-radius: 0.5rem;
+		border-radius: var(--radius);
 		border: 1px solid var(--border);
 	}
 	.log .user {
@@ -222,20 +216,6 @@
 	label {
 		font-weight: 600;
 	}
-	textarea {
-		font: inherit;
-		color: var(--text);
-		background: var(--surface);
-		border: 1px solid var(--border);
-		border-radius: 0.5rem;
-		padding: 0.75rem;
-		resize: vertical;
-	}
-	textarea:focus-visible,
-	button:focus-visible {
-		outline: 2px solid var(--accent);
-		outline-offset: 2px;
-	}
 	.row {
 		display: flex;
 		flex-wrap: wrap;
@@ -250,23 +230,5 @@
 	.count.over,
 	.error {
 		color: var(--error);
-	}
-	button {
-		padding: 0.45rem 1rem;
-		font: inherit;
-		color: var(--bg);
-		background: var(--accent);
-		border: 1px solid var(--accent);
-		border-radius: 0.5rem;
-		cursor: pointer;
-	}
-	button.secondary {
-		color: var(--muted);
-		background: transparent;
-		border-color: var(--border);
-	}
-	button:disabled {
-		opacity: 0.5;
-		cursor: not-allowed;
 	}
 </style>

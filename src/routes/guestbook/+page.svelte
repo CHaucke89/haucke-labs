@@ -52,13 +52,13 @@
 			<textarea id="message" name="message" rows="3" maxlength={MAX_MESSAGE * 2} bind:value={draft}
 			></textarea>
 			<div class="row">
-				<span class="count mono" class:over={length > MAX_MESSAGE}>{length}/{MAX_MESSAGE}</span>
+				<span class="count" class:over={length > MAX_MESSAGE}>{length}/{MAX_MESSAGE}</span>
 				{#if form?.error}<span class="error" role="alert">{form.error}</span>{/if}
 				{#if form?.saved}<span class="saved" role="status">Saved. Thanks!</span>{/if}
 				{#if data.mine}
-					<button type="submit" formaction="?/delete" class="secondary tap" disabled={saving}>Delete</button>
+					<button type="submit" formaction="?/delete" class="button tap" disabled={saving}>Delete</button>
 				{/if}
-				<button type="submit" class="tap" disabled={saving || length === 0 || length > MAX_MESSAGE}>
+				<button type="submit" class="button primary tap" disabled={saving || length === 0 || length > MAX_MESSAGE}>
 					{data.mine ? 'Update' : 'Sign'}
 				</button>
 			</div>
@@ -67,7 +67,7 @@
 		<p>Sign in to leave a note:</p>
 		<div class="row">
 			{#each PROVIDER_IDS as id (id)}
-				<a class="signin tap" href={loginUrl(id, '/guestbook')} data-sveltekit-reload>
+				<a class="button primary tap" href={loginUrl(id, '/guestbook')} data-sveltekit-reload>
 					Sign in with {PROVIDERS[id]}
 				</a>
 			{/each}
@@ -115,20 +115,6 @@
 		gap: 0.5rem;
 		max-width: 42rem;
 	}
-	textarea {
-		font: inherit;
-		color: var(--text);
-		background: var(--surface);
-		border: 1px solid var(--border);
-		border-radius: 0.5rem;
-		padding: 0.75rem;
-		resize: vertical;
-	}
-	textarea:focus-visible,
-	button:focus-visible {
-		outline: 2px solid var(--accent);
-		outline-offset: 2px;
-	}
 	.row {
 		display: flex;
 		flex-wrap: wrap;
@@ -147,26 +133,6 @@
 	.saved {
 		color: var(--ok);
 	}
-	button,
-	.signin {
-		padding: 0.45rem 1rem;
-		font: inherit;
-		color: var(--bg);
-		background: var(--accent);
-		border: 1px solid var(--accent);
-		border-radius: 0.5rem;
-		cursor: pointer;
-		text-decoration: none;
-	}
-	button.secondary {
-		color: var(--muted);
-		background: transparent;
-		border-color: var(--border);
-	}
-	button:disabled {
-		opacity: 0.5;
-		cursor: not-allowed;
-	}
 	.entries {
 		list-style: none;
 		padding: 0;
@@ -180,7 +146,7 @@
 		padding: 1rem;
 		background: var(--surface);
 		border: 1px solid var(--border);
-		border-radius: 0.5rem;
+		border-radius: var(--radius);
 	}
 	.meta {
 		margin: 0;

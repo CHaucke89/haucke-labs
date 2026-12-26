@@ -207,7 +207,7 @@
 				{@const place = placement(n)}
 				<li>
 					<p class="name">
-						<strong>{n.label}</strong>{#if n.sub}<span class="mono">, {n.sub}</span>{/if}
+						<strong>{n.label}</strong>{#if n.sub}<span class="sub">, {n.sub}</span>{/if}
 					</p>
 					<p class="kind">{kindLabel[n.kind]}{place ? `. Group: ${place}` : ''}</p>
 					<p>{about(n)}</p>
@@ -231,7 +231,7 @@
 		padding: 1.25rem;
 		background: var(--surface);
 		border: 1px solid var(--border);
-		border-radius: 12px;
+		border-radius: var(--radius-l);
 		container-type: inline-size;
 		--d-mine: var(--accent);
 		--d-mine-fill: var(--accent-soft);
@@ -297,7 +297,6 @@
 	.group text {
 		fill: var(--muted);
 		font-size: 12px;
-		font-family: var(--mono);
 	}
 	.edge path {
 		fill: none;
@@ -314,7 +313,6 @@
 	.edge text {
 		fill: var(--muted);
 		font-size: 11px;
-		font-family: var(--mono);
 	}
 	.label-bg {
 		fill: var(--surface);
@@ -368,7 +366,6 @@
 	.node .sub {
 		fill: var(--muted);
 		font-size: 11.5px;
-		font-family: var(--mono);
 		text-anchor: middle;
 	}
 	.focused .node {
@@ -393,10 +390,6 @@
 	.detail {
 		min-height: 4.5rem;
 		margin-top: 1rem;
-		padding: 0.75rem 1rem;
-		border-radius: 8px;
-		background: var(--bg);
-		border: 1px solid var(--border);
 	}
 	.detail p {
 		margin: 0;
@@ -448,16 +441,9 @@
 		padding-top: 0.75rem;
 	}
 	.as-text summary {
-		cursor: pointer;
-		font-size: 0.875rem;
-		font-weight: 600;
-		color: var(--accent);
+		font-size: 0.9rem;
+		color: var(--muted);
 		inline-size: fit-content;
-	}
-	.as-text summary:focus-visible {
-		outline: 2px solid var(--accent);
-		outline-offset: 3px;
-		border-radius: 4px;
 	}
 	.as-text ul {
 		list-style: none;
@@ -474,7 +460,7 @@
 		color: var(--muted);
 		font-size: 0.8rem;
 	}
-	.as-text .mono {
+	.as-text .sub {
 		font-size: 0.8rem;
 		color: var(--muted);
 	}

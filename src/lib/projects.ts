@@ -1,5 +1,20 @@
 export type Challenge = { title: string; body: string };
 
+/** What a project page opens with, before the write-up. */
+export type Lead =
+	| {
+			kind: 'image';
+			src: string;
+			/** Shown in dark mode in place of `src`. */
+			dark?: string;
+			width: number;
+			height: number;
+			alt: string;
+			caption: string;
+	  }
+	| { kind: 'diagram' }
+	| { kind: 'links'; title: string; items: { href: string; label: string; body: string }[] };
+
 export type Project = {
 	slug: string;
 	name: string;
@@ -11,6 +26,7 @@ export type Project = {
 	/** A page on this site where visitors can try part of the project. */
 	demo?: { href: string; label: string };
 	role: string;
+	lead: Lead;
 	problem: string[];
 	built: string[];
 	challenges: Challenge[];
@@ -35,6 +51,15 @@ export const projects: Project[] = [
 		repo: 'https://github.com/CHaucke89/cloudypilot',
 		demo: { href: '/drive-viewer/index.html#000002d8--5850d3ea5c', label: 'Try the drive log viewer' },
 		role: 'Sole maintainer of the fork',
+		lead: {
+			kind: 'image',
+			src: '/projects/drive-viewer-light.webp',
+			dark: '/projects/drive-viewer-dark.webp',
+			width: 1256,
+			height: 496,
+			alt: 'Steering angle chart from the drive log viewer. The actual angle follows the requested angle until 3:02, then swings to about -155 degrees with the driver steering.',
+			caption: 'The drive log viewer on a public comma.ai test drive. The driver takes over at the vertical line (3:02), and the requested angle stops there.'
+		},
 		problem: [
 			'openpilot and sunnypilot run on a dedicated device mounted in the car and handle steering and speed control on supported vehicles. They’re built for thousands of drivers, so a few settings I wanted for my own car didn’t exist, and some everyday tasks, like restarting the software, were clumsier than they needed to be.',
 			'Both upstream projects move quickly. Any fork has to keep up with large, frequent changes without breaking the parts that matter for safety.'
@@ -80,6 +105,7 @@ export const projects: Project[] = [
 		tech: ['Python', 'raylib', 'WebSocket', 'Shared memory', 'Unix sockets'],
 		repo: 'https://github.com/CHaucke89/op-remote-ui-raylib',
 		role: 'Ported and extended an existing community project',
+		lead: { kind: 'diagram' },
 		problem: [
 			'The comma device has a small touchscreen mounted on the windshield. A community tool by ecpp streamed that screen to a browser, which is very handy for changing settings or debugging without leaning into the car.',
 			'When openpilot replaced its Qt/C++ interface with one built on raylib and Python, the original tool stopped working, because it relied on Qt APIs that no longer existed.'
@@ -127,6 +153,14 @@ export const projects: Project[] = [
 		tech: ['PowerShell', 'WinForms', 'Pester', 'GitHub Actions', 'Windows'],
 		repo: 'https://github.com/CHaucke89/deployment-toolkit',
 		role: 'Sole author',
+		lead: {
+			kind: 'image',
+			src: '/projects/deployment-toolkit.webp',
+			width: 840,
+			height: 630,
+			alt: 'The toolkit’s Summary page: a table of checks such as Wi-Fi, BitLocker and site users, each marked OK or Check, above a Save Report button.',
+			caption: 'The Summary page checks the machine before it leaves and saves a QC report. All data shown is placeholder data.'
+		},
 		problem: [
 			'Setting up a workstation for Canfield imaging software meant working through a long list of manual steps: renaming the machine, setting the clock, creating several local accounts, enrolling remote access and device management, finding and running the right installer, and cleaning up old site data.',
 			'Doing it by hand was slow and easy to get slightly wrong, and an older setup tool only covered part of the list.'
@@ -181,6 +215,15 @@ export const projects: Project[] = [
 		tech: ['TypeScript', 'SvelteKit', 'Cloudflare Workers', 'Workers KV', 'Home Assistant'],
 		repo: 'https://github.com/CHaucke89/haucke-labs',
 		role: 'Designed and built',
+		lead: {
+			kind: 'links',
+			title: 'The live parts',
+			items: [
+				{ href: '/lab', label: 'Lab', body: 'Readings from my house and my 3D printer' },
+				{ href: '/guestbook', label: 'Guestbook', body: 'The same page built in Svelte, Angular and React' },
+				{ href: '/ask', label: 'Ask', body: 'Questions about my work, answered from what’s on this site' }
+			]
+		},
 		problem: [
 			'I wanted one place to show my projects in more depth than a GitHub README: why each one exists, what was hard about it and how the pieces connect.',
 			'I also wanted the site to be a project in its own right, with something live on it, without opening my home network to the internet or paying for a server that sits idle.'

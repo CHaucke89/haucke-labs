@@ -69,17 +69,4 @@
 		color: var(--muted);
 		font-size: 1.1rem;
 	}
-	.button {
-		display: inline-block;
-		padding: 0.55rem 1rem;
-		border: 1px solid var(--border);
-		border-radius: 8px;
-		background: var(--surface);
-		color: var(--text);
-		text-decoration: none;
-		font-weight: 600;
-	}
-	.button:hover {
-		border-color: var(--accent);
-	}
 </style>

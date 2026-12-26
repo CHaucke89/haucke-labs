@@ -66,7 +66,7 @@
 							{#each group.items as pr (pr.url)}
 								<li>
 									<a class="title tap" href={pr.url}>{pr.title}</a>
-									<p class="meta mono">
+									<p class="meta">
 										{pr.repo}#{pr.number} ·
 										{pr.status === 'merged' ? 'Merged' : 'Opened'}
 										<time datetime={pr.date}>{formatDate(pr.date)}</time>
@@ -122,8 +122,7 @@
 		padding: 1rem 1.25rem;
 		background: var(--surface);
 		border: 1px solid var(--border);
-		border-left: 3px solid var(--accent);
-		border-radius: 8px;
+		border-radius: var(--radius);
 	}
 	.title {
 		justify-content: flex-start;

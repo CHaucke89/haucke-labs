@@ -12,7 +12,7 @@
 />
 
 <section class="error">
-	<p class="code mono" aria-hidden="true">{page.status}</p>
+	<p class="code" aria-hidden="true">{page.status}</p>
 	<h1>{notFound ? 'This page doesn’t exist' : 'Something went wrong'}</h1>
 	<p class="lede">
 		{#if notFound}
@@ -38,7 +38,7 @@
 		font-size: clamp(3rem, 12vw, 5rem);
 		font-weight: 700;
 		line-height: 1;
-		color: var(--accent);
+		color: var(--muted);
 	}
 	h1 {
 		font-size: clamp(1.75rem, 5vw, 2.5rem);

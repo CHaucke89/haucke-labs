@@ -5,7 +5,6 @@
 	import { diagrams } from '#lib/diagrams.ts';
 	import { repoName } from '#lib/github.ts';
 	import { projects } from '#lib/projects.ts';
-	import { reveal } from '#lib/reveal.ts';
 	import { AUTHOR, GITHUB_URL, LINKEDIN_URL, SITE_URL } from '#lib/site.ts';
 	import type { PageProps } from './$types';
 
@@ -27,8 +26,8 @@
 />
 
 <section class="hero">
-	<div class="backdrop" aria-hidden="true"></div>
-	<p class="eyebrow mono">Christopher Haucke</p>
+	<div class="backdrop"><DiagramThumb diagram={diagrams.cloudypilot} outline /></div>
+	<p class="eyebrow">Christopher Haucke</p>
 	<h1>I build tools that solve the problems in front of me.</h1>
 	<p class="lede">
 		From driver-assistance software running in my car, to a browser-based remote display for it, to
@@ -36,7 +35,7 @@
 		about them, and how they fit together.
 	</p>
 	<p class="buttons">
-		<a class="button primary" href="/about">More about me</a>
+		<a class="button primary" href="/projects/cloudypilot">See cloudypilot</a>
 		<a class="button" href={GITHUB_URL}>GitHub profile</a>
 	</p>
 </section>
@@ -44,8 +43,8 @@
 <section aria-labelledby="projects-heading">
 	<h2 id="projects-heading">Projects</h2>
 	<ul class="grid" role="list">
-		{#each projects as project, i (project.slug)}
-			<li {@attach reveal((i % 2) * 120)}>
+		{#each projects as project (project.slug)}
+			<li>
 				<article class="card">
 					<a class="preview" href="/projects/{project.slug}" tabindex="-1" aria-hidden="true">
 						<DiagramThumb diagram={diagrams[project.slug]} />
@@ -61,7 +60,7 @@
 						</ul>
 						<ul class="tech" role="list" aria-label="Technologies">
 							{#each project.tech as t (t)}
-								<li class="mono">{t}</li>
+								<li>{t}</li>
 							{/each}
 						</ul>
 						<RepoStats repo={repoName(project.repo)} initial={data.stats[project.slug]} />
@@ -89,45 +88,24 @@
 	.hero > :not(.backdrop) {
 		max-width: 46rem;
 	}
+	/* Fades out toward the text, which needs 4.5:1 against whatever is behind it. */
 	.backdrop {
-		--glow: color-mix(in oklab, var(--accent) 30%, transparent);
-		--line: color-mix(in oklab, var(--accent) 14%, transparent);
 		position: absolute;
 		z-index: -1;
-		inset: 0;
-		left: 50%;
-		width: 100vw;
-		translate: -50% 0;
-		overflow: hidden;
+		inset-block: 1.5rem;
+		left: 58%;
+		width: 34rem;
 		pointer-events: none;
-		/* Fades out toward the text, which needs 4.5:1 against whatever is behind it. */
-		mask:
-			linear-gradient(transparent, #000 15%, #000 60%, transparent) intersect,
-			linear-gradient(to right, transparent 45%, #000 85%);
+		mask: linear-gradient(to right, transparent, #000 45%);
 	}
-	.backdrop::before,
-	.backdrop::after {
-		content: '';
-		position: absolute;
-		inset: 0;
-	}
-	.backdrop::before {
-		background:
-			linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 48px 48px,
-			linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 48px 48px;
-	}
-	.backdrop::after {
-		background: radial-gradient(ellipse 45% 80% at 85% 40%, var(--glow), transparent);
-	}
-	/* The text spans the full width here, so there is no clear side to put the glow on. */
-	@media (width < 52rem) {
+	/* The text spans the full width here, so there is no clear side for it. */
+	@media (width < 60rem) {
 		.backdrop {
-			--glow: color-mix(in oklab, var(--accent) 10%, transparent);
-			--line: color-mix(in oklab, var(--accent) 6%, transparent);
+			display: none;
 		}
 	}
 	.eyebrow {
-		color: var(--accent);
+		color: var(--muted);
 		margin: 0 0 0.75rem;
 		font-size: 0.95rem;
 	}
@@ -144,29 +122,6 @@
 		gap: 0.75rem;
 		flex-wrap: wrap;
 		margin: 2rem 0 0;
-	}
-	.button {
-		padding: 0.65rem 1.25rem;
-		border: 1px solid var(--border);
-		border-radius: 8px;
-		background: var(--surface);
-		color: var(--text);
-		font-weight: 600;
-		text-decoration: none;
-		transition:
-			border-color 0.15s,
-			background-color 0.15s;
-	}
-	.button:hover {
-		border-color: var(--accent);
-	}
-	.button.primary {
-		background: var(--accent);
-		border-color: var(--accent);
-		color: var(--bg);
-	}
-	.button.primary:hover {
-		background: color-mix(in oklab, var(--accent) 85%, var(--text));
 	}
 	h2 {
 		font-size: 1.5rem;
@@ -188,19 +143,9 @@
 		overflow: hidden;
 		background: var(--surface);
 		border: 1px solid var(--border);
-		border-radius: 12px;
-		transition:
-			transform 0.2s ease,
-			box-shadow 0.2s ease,
-			border-color 0.2s ease;
+		border-radius: var(--radius-l);
 	}
-	.card:hover,
-	.card:focus-within {
-		transform: translateY(-4px);
-		border-color: color-mix(in oklab, var(--accent) 55%, var(--border));
-		box-shadow: 0 12px 32px -12px color-mix(in oklab, var(--accent) 35%, transparent);
-	}
-	.card:hover :global(.edge) {
+	.card:has(a[href^='/']:hover) :global(.edge) {
 		animation: flow 0.8s linear infinite;
 	}
 	@keyframes flow {
@@ -213,11 +158,7 @@
 		aspect-ratio: 2 / 1;
 		padding: 0.75rem;
 		border-bottom: 1px solid var(--border);
-		background:
-			radial-gradient(color-mix(in oklab, var(--muted) 22%, transparent) 1px, transparent 1px) 0 0 /
-				14px 14px,
-			linear-gradient(var(--accent-soft), var(--accent-soft)),
-			var(--bg);
+		background: var(--bg);
 	}
 	.body {
 		flex: 1;
@@ -230,7 +171,7 @@
 		font-size: 1.25rem;
 	}
 	.tagline {
-		color: var(--accent);
+		color: var(--muted);
 		margin: 0.35rem 0 0;
 		font-size: 0.95rem;
 	}
@@ -254,10 +195,8 @@
 		font-size: 0.75rem;
 		padding: 0.15rem 0.55rem;
 		border-radius: 999px;
-		border: 1px solid color-mix(in oklab, var(--accent) 30%, transparent);
-		/* Tint over the page color, not the card's, so small accent text keeps 4.5:1 in light mode. */
-		background: linear-gradient(var(--accent-soft), var(--accent-soft)), var(--bg);
-		color: var(--accent);
+		border: 1px solid var(--border);
+		color: var(--muted);
 	}
 	.title {
 		color: var(--text);
@@ -277,15 +216,8 @@
 		color: var(--muted);
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.card:hover :global(.edge) {
+		.card:has(a[href^='/']:hover) :global(.edge) {
 			animation: none;
-		}
-		.card {
-			transition: border-color 0.2s ease;
-		}
-		.card:hover,
-		.card:focus-within {
-			transform: none;
 		}
 	}
 </style>

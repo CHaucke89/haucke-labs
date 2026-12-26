@@ -44,6 +44,8 @@
 		return [...map];
 	});
 
+	let tempGroup = $derived(groups.find(([, readings]) => readings.some((r) => r.unit === unit && Number.isFinite(Number(r.value))))?.[0]);
+
 	const statusText = { live: 'Live', stale: 'Delayed', offline: 'Offline' } as const;
 
 	// Relative to the server's render time, so server and client output match.
@@ -117,7 +119,7 @@
 			Sensors and devices around my house, reported by Home Assistant to a Cloudflare Worker and
 			stored in KV.
 		</p>
-		<p class="status mono" data-status={status}>
+		<p class="status" data-status={status}>
 			<span class="dot" aria-hidden="true"></span>
 			{statusText[status]}
 			{#if snapshot}
@@ -134,19 +136,22 @@
 		</div>
 	{/if}
 
-	<div class="units" role="group" aria-label="Temperature unit">
-		{#each ['°F', '°C'] as const as u (u)}
-			<button type="button" class="mono tap" aria-pressed={unit === u} onclick={() => setUnit(u)}>
-				{u}
-			</button>
-		{/each}
-	</div>
-
 	{#if groups.length === 0}
 		<p class="empty">No data yet. The lab hasn’t reported in.</p>
 	{:else}
 		{#each groups as [name, readings] (name)}
-			<h2>{name}</h2>
+			<div class="heading">
+				<h2>{name}</h2>
+				{#if name === tempGroup}
+					<div class="segmented" role="group" aria-label="Temperature unit">
+						{#each ['°F', '°C'] as const as u (u)}
+							<button type="button" class="tap" aria-pressed={unit === u} onclick={() => setUnit(u)}>
+								{u}
+							</button>
+						{/each}
+					</div>
+				{/if}
+			</div>
 			<ul class="grid">
 				{#each readings as r (r.id)}
 					<li class="card">
@@ -197,27 +202,15 @@
 		gap: 1rem;
 		margin-top: 2rem;
 	}
-	.units {
-		display: inline-flex;
-		margin-top: 1rem;
-		border: 1px solid var(--border);
-		border-radius: 0.5rem;
-		overflow: hidden;
-	}
-	.units button {
-		padding: 0.35rem 0.9rem;
-		font-size: 0.9rem;
-		color: var(--muted);
-		background: var(--surface);
-		border: 0;
-		cursor: pointer;
-	}
-	.units button[aria-pressed='true'] {
-		color: var(--bg, #000);
-		background: var(--accent);
+	.heading {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-top: 2rem;
 	}
 	h2 {
-		margin-top: 2rem;
+		margin: 0;
 		font-size: 1.1rem;
 		color: var(--muted);
 	}
@@ -235,7 +228,7 @@
 		padding: 1rem;
 		background: var(--surface);
 		border: 1px solid var(--border);
-		border-radius: 0.5rem;
+		border-radius: var(--radius);
 	}
 	.label {
 		color: var(--muted);
