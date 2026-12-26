@@ -15,6 +15,11 @@
 		script.type = 'module';
 		script.src = src;
 		script.onerror = () => (status = 'failed');
+		// A module that throws while starting still fires load, so give it a few seconds to register.
+		script.onload = () =>
+			setTimeout(() => {
+				if (status === 'loading') status = 'failed';
+			}, 5000);
 		document.head.appendChild(script);
 	});
 </script>
