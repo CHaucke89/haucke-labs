@@ -224,20 +224,14 @@
 
 			{#each layout.rows as { lane, y, h } (lane.id)}
 				<g class="lane">
-					<text class="lane-label" x="0" y={compact ? y - 5 : y + h / 2 + 4}>
-						{lane.label}{#if lane.simulated}<tspan
-								class="lane-tag mono"
-								x={compact ? undefined : 0}
-								dx={compact ? 6 : undefined}
-								dy={compact ? undefined : 13}>simulated</tspan
-							>{/if}
-					</text>
 					<rect class="track" x={LABEL_W} {y} width={PLOT_W} height={h} rx="3" />
 					{#if lane.kind === 'line'}
 						{@const path = linePath(lane, y, h)}
 						{#if path.threshold !== null && lane.threshold}
 							<line class="threshold" x1={LABEL_W} x2={LABEL_W + PLOT_W} y1={path.threshold} y2={path.threshold} />
-							<text class="threshold-label mono" x={LABEL_W + 4} y={path.threshold + 12}>{lane.threshold.label}</text>
+							{#if !compact}
+								<text class="threshold-label mono" x={LABEL_W + 4} y={path.threshold + 12}>{lane.threshold.label}</text>
+							{/if}
 						{/if}
 						<path class="line" class:simulated={lane.simulated} d={path.d} />
 					{:else}
@@ -278,6 +272,19 @@
 			</g>
 
 			<line class="cursor" x1={x(cursor)} x2={x(cursor)} y1={TOP - 6} y2={layout.height - AXIS_H + 2} />
+
+			{#each layout.rows as { lane, y, h } (lane.id)}
+				<text class="lane-label" x="0" y={compact ? y - 5 : y + h / 2 + 4}>
+					{lane.label}{#if lane.simulated}<tspan
+							class="lane-tag mono"
+							x={compact ? undefined : 0}
+							dx={compact ? 6 : undefined}
+							dy={compact ? undefined : 13}>simulated</tspan
+						>{:else if compact && lane.kind === 'line' && lane.threshold}<tspan class="lane-tag mono" dx="6"
+							>{lane.threshold.label}</tspan
+						>{/if}
+				</text>
+			{/each}
 		</svg>
 	</div>
 
@@ -336,8 +343,16 @@
 		outline: 2px solid var(--accent);
 		outline-offset: 2px;
 	}
+	/* A halo, so lines don't run through the letters. */
+	.lane-label,
+	.marker-label {
+		stroke: var(--surface);
+		stroke-width: 4px;
+		paint-order: stroke;
+	}
 	.lane-label {
 		fill: var(--text);
+		pointer-events: none;
 		font-size: 12.5px;
 	}
 	.lane-tag {
@@ -394,10 +409,6 @@
 		fill: var(--muted);
 		font-size: 10.5px;
 		font-family: var(--mono);
-		/* A halo, so another marker's line doesn't run through the letters. */
-		stroke: var(--surface);
-		stroke-width: 4px;
-		paint-order: stroke;
 	}
 	.marker-label.accent {
 		fill: var(--accent);
