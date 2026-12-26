@@ -1,6 +1,6 @@
 <script lang="ts">
 	import TimeSeries, { type Lane, type Marker } from '#lib/components/TimeSeries.svelte';
-	import { firstOn, MS_TO_KPH, MS_TO_MPH, resumes, simulateBlinkerPause, type BlinkerClip } from './blinker.ts';
+	import { assistAvailable, firstOn, MS_TO_KPH, MS_TO_MPH, resumes, simulateBlinkerPause, type BlinkerClip } from './blinker.ts';
 
 	let { clip }: { clip: BlinkerClip } = $props();
 
@@ -21,10 +21,12 @@
 	let sim = $derived(
 		simulateBlinkerPause(clip, { minSpeed, reengageDelay: delay, isMetric: recorded.isMetric }, 1 / clip.hz)
 	);
-	let available = $derived(clip.enabled.map((e, i) => e === 1 || clip.latActive[i] === 1));
+	let available = $derived(assistAvailable(clip));
 	let simulatedAssist = $derived(available.map((a, i) => a && !sim.paused[i]));
 	let blinker = $derived(clip.leftBlinker.map((l, i) => (l !== clip.rightBlinker[i] ? 1 : 0)));
 	let events = $derived(resumes(clip, sim.paused));
+	// A signal that comes on during the countdown extends the same pause, so only the last signal-off counts.
+	let pauses = $derived(events.filter((e, i) => e.resume !== events[i + 1]?.resume));
 
 	const seconds = (i: number) => `${clip.t[i].toFixed(1)} s`;
 	const angleAt = (i: number) => Math.abs(clip.steeringAngleDeg[i]);
@@ -96,21 +98,26 @@
 	let markers: Marker[] = $derived(
 		events.flatMap((e) => [
 			{ index: e.blinkerOff, label: 'signal off', tone: 'muted' as const },
-			...(e.resume !== null && e.resume !== e.blinkerOff
+			...(pauses.includes(e) && e.resume !== null && e.resume !== e.blinkerOff
 				? [{ index: e.resume, label: 'resumes', tone: 'accent' as const }]
 				: [])
 		])
 	);
 
 	let story = $derived.by(() => {
-		const e = events[0];
-		if (!e) return `At ${minSpeed} ${unit}, the turn signal never pauses steering assist in this clip.`;
-		if (e.resume === null) {
-			return `The turn signal goes off at ${seconds(e.blinkerOff)}. With a ${delay} s delay, steering assist stays paused past the end of the clip.`;
-		}
-		const angle = angleAt(e.resume);
-		const midTurn = angle > MID_TURN_DEG ? ', still partway through the turn' : '';
-		return `The turn signal goes off at ${seconds(e.blinkerOff)}. With a ${delay} s delay, steering assist resumes at ${seconds(e.resume)} with the wheel at ${angle.toFixed(0)}°${midTurn}.`;
+		if (!pauses.length) return `At ${minSpeed} ${unit}, the turn signal never pauses steering assist in this clip.`;
+		const parts = pauses.map((e) => {
+			const off = `signal off at ${seconds(e.blinkerOff)}`;
+			if (e.resume === null) return `${off}, still paused at the end of the clip`;
+			const angle = angleAt(e.resume);
+			const midTurn = angle > MID_TURN_DEG ? ', still partway through the turn' : '';
+			return `${off}, steering assist back at ${seconds(e.resume)} with the wheel at ${angle.toFixed(0)}°${midTurn}`;
+		});
+		const joined =
+			events.length > pauses.length
+				? ' The second signal comes on before the first delay runs out, so steering assist stays paused through both turns.'
+				: '';
+		return `With a ${delay} s delay: ${parts.join('; ')}.${joined}`;
 	});
 
 	let recordedResume = $derived.by(() => {
@@ -129,7 +136,7 @@
 	<figcaption>
 		<span class="title">Post-blinker re-engage delay</span>
 		<span class="caption">
-			A slow turn from a real drive. Change the settings to replay sunnypilot's blinker pause logic on it.
+			Two slow turns from a real drive. Change the settings to replay sunnypilot's blinker pause logic on it.
 		</span>
 	</figcaption>
 
@@ -151,6 +158,7 @@
 		</label>
 		<button
 			type="button"
+			class="tap"
 			onclick={reset}
 			disabled={delay === recorded.reengageDelay && minSpeed === recorded.minSpeed}
 		>
@@ -163,7 +171,7 @@
 	<TimeSeries t={clip.t} {lanes} {markers} bind:cursor label="Drive timeline" />
 
 	<details class="as-text">
-		<summary>Read the chart as text</summary>
+		<summary class="tap">Read the chart as text</summary>
 		<ul>
 			<li>
 				The clip is {clip.t.at(-1)?.toFixed(0)} s long. Speed peaks at {maxSpeed.toFixed(0)}
@@ -190,8 +198,7 @@
 		Rows marked <em>simulated</em> run a TypeScript port of sunnypilot's <code>BlinkerPauseLateral</code> on the
 		recorded speed and turn signal. It's checked step by step against the Python. The drive itself doesn't change:
 		speed, steering and the recorded row are what the car did with a {recorded.reengageDelay} s delay and a {recorded.minSpeed}
-		{unit} minimum{recorded.enabled ? '' : ', with the blinker pause turned off'}.{#if clip.commit}
-			Recorded on cloudypilot <code>{clip.commit}</code>.{/if}
+		{unit} minimum{recorded.enabled ? '' : ', with the blinker pause turned off'}.{#if clip.commit}{' '}Recorded on cloudypilot <code>{clip.commit}</code>.{/if}
 	</p>
 </figure>
 
@@ -242,6 +249,11 @@
 	.controls input[type='range'] {
 		width: 13rem;
 		accent-color: var(--accent);
+	}
+	@media (pointer: coarse) {
+		.controls input[type='range'] {
+			height: 2.75rem;
+		}
 	}
 	.controls button {
 		font: inherit;

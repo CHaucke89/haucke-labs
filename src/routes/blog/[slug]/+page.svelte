@@ -29,7 +29,7 @@
 />
 
 <article>
-	<p class="back"><a href="/blog">← All posts</a></p>
+	<p class="back"><a class="tap" href="/blog">← All posts</a></p>
 
 	<header>
 		<h1>{post.title}</h1>
@@ -39,7 +39,7 @@
 		{#if post.tags.length}
 			<ul class="tags" role="list" aria-label="Tags">
 				{#each post.tags as tag (tag)}
-					<li><a class="mono" href="/blog/tags/{tagSlug(tag)}">{tag}</a></li>
+					<li><a class="mono tap" href="/blog/tags/{tagSlug(tag)}"><span>{tag}</span></a></li>
 				{/each}
 			</ul>
 		{/if}
@@ -79,15 +79,22 @@
 		flex-wrap: wrap;
 		gap: 0.4rem;
 	}
+	@media (pointer: coarse) {
+		.tags {
+			row-gap: 0;
+		}
+	}
 	.tags a {
+		text-decoration: none;
+	}
+	.tags span {
 		display: block;
 		font-size: 0.75rem;
 		padding: 0.15rem 0.55rem;
 		border-radius: 999px;
 		background: var(--accent-soft);
-		text-decoration: none;
 	}
-	.tags a:hover {
+	.tags a:hover span {
 		text-decoration: underline;
 	}
 	.prose {
@@ -104,6 +111,10 @@
 		}
 		li + li {
 			margin-top: 0.35rem;
+		}
+		p,
+		li {
+			overflow-wrap: anywhere;
 		}
 		img {
 			max-width: 100%;

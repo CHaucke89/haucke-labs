@@ -453,7 +453,7 @@ const canfield: Diagram = {
 		{
 			id: 'actions',
 			label: 'GitHub Actions',
-			sub: 'push → build + test, tag → release',
+			sub: 'test, build, release',
 			x: 30,
 			y: 306,
 			w: 190,

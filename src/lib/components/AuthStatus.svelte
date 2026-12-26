@@ -27,14 +27,14 @@
 		<Avatar src={user.avatar} name={user.name} size={20} />
 		<span class="visually-hidden">Signed in with {PROVIDERS[user.provider]} as {user.name}.</span>
 		<input type="hidden" name="next" value={page.url.pathname} />
-		<button type="submit">Sign out</button>
+		<button type="submit" class="tap">Sign out</button>
 	</form>
 {:else if user === null}
 	<details class="auth" bind:this={menu}>
-		<summary>Sign in</summary>
+		<summary class="tap">Sign in</summary>
 		<ul>
 			{#each PROVIDER_IDS as id (id)}
-				<li><a href={loginUrl(id, page.url.pathname)} data-sveltekit-reload>{PROVIDERS[id]}</a></li>
+				<li><a class="tap" href={loginUrl(id, page.url.pathname)} data-sveltekit-reload>{PROVIDERS[id]}</a></li>
 			{/each}
 		</ul>
 	</details>
@@ -88,5 +88,20 @@
 		background: none;
 		border: 0;
 		cursor: pointer;
+	}
+	/* Below this width the header nav is an open menu, so the choices sit in it instead of floating. */
+	@media (width < 52rem) {
+		details.auth {
+			display: block;
+		}
+		form.auth {
+			align-self: flex-start;
+		}
+		summary {
+			padding-block: 0.6rem;
+		}
+		ul {
+			position: static;
+		}
 	}
 </style>

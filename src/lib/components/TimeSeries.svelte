@@ -43,15 +43,19 @@
 	}: { t: number[]; lanes: Lane[]; markers?: Marker[]; label: string; cursor?: number } = $props();
 
 	const uid = $props.id();
-	const W = 720;
-	const LABEL_W = 150;
 	const RIGHT = 12;
-	const TOP = 22;
+	const MARKER_ROW = 13;
 	const GAP = 12;
 	const BOOL_H = 20;
 	const LINE_H = 64;
 	const AXIS_H = 26;
-	const PLOT_W = W - LABEL_W - RIGHT;
+	let width = $state(720);
+	// Narrow charts draw at their real size, with each label above its lane instead of beside it.
+	let compact = $derived(width > 0 && width < 560);
+	let W = $derived(compact ? width : 720);
+	let LABEL_W = $derived(compact ? 10 : 150);
+	let LABEL_H = $derived(compact ? 18 : 0);
+	let PLOT_W = $derived(W - LABEL_W - RIGHT);
 
 	let svg: SVGSVGElement | undefined = $state();
 	let playing = $state(false);
@@ -61,10 +65,27 @@
 	let dt = $derived(t.length > 1 ? t[1] - t[0] : 0.05);
 	const x = (i: number) => LABEL_W + ((t[i] - t0) / (tEnd - t0 || 1)) * PLOT_W;
 
+	// Puts each marker label in the first row where it doesn't overlap another.
+	let placedMarkers = $derived.by(() => {
+		const rows: [number, number][][] = [];
+		return markers.map((m) => {
+			const w = m.label.length * 6.4;
+			const mx = x(m.index);
+			const left = mx + 3 + w > W ? mx - 3 - w : mx + 3;
+			let row = rows.findIndex((r) => r.every(([a, b]) => left > b + 4 || left + w < a - 4));
+			if (row < 0) row = rows.push([]) - 1;
+			rows[row].push([left, left + w]);
+			return { ...m, mx, left, row };
+		});
+	});
+	// At least two rows, so the chart doesn't jump as a slider moves the labels.
+	let TOP = $derived(9 + MARKER_ROW * Math.max(2, ...placedMarkers.map((m) => m.row + 1)));
+
 	let layout = $derived.by(() => {
 		let y = TOP;
 		const rows = lanes.map((lane) => {
 			const h = lane.kind === 'bool' ? BOOL_H : (lane.height ?? LINE_H);
+			y += LABEL_H;
 			const row = { lane, y, h };
 			y += h + GAP;
 			return row;
@@ -172,14 +193,14 @@
 
 <div class="timeseries">
 	<div class="toolbar">
-		<button type="button" class="play" onclick={() => (playing = !playing)} aria-pressed={playing}>
+		<button type="button" class="play tap" onclick={() => (playing = !playing)} aria-pressed={playing}>
 			{playing ? 'Pause' : 'Play'}
 		</button>
 		<span class="time mono" aria-hidden="true">{t[cursor]?.toFixed(2)} s</span>
 		<span class="hint">Drag across the chart, or focus it and use the arrow keys.</span>
 	</div>
 
-	<div class="scroll">
+	<div bind:clientWidth={width}>
 		<svg
 			bind:this={svg}
 			viewBox="0 0 {W} {layout.height}"
@@ -203,10 +224,14 @@
 
 			{#each layout.rows as { lane, y, h } (lane.id)}
 				<g class="lane">
-					<text class="lane-label" x="0" y={y + h / 2 + 4}>{lane.label}</text>
-					{#if lane.simulated}
-						<text class="lane-tag mono" x="0" y={y + h / 2 + 17}>simulated</text>
-					{/if}
+					<text class="lane-label" x="0" y={compact ? y - 5 : y + h / 2 + 4}>
+						{lane.label}{#if lane.simulated}<tspan
+								class="lane-tag mono"
+								x={compact ? undefined : 0}
+								dx={compact ? 6 : undefined}
+								dy={compact ? undefined : 13}>simulated</tspan
+							>{/if}
+					</text>
 					<rect class="track" x={LABEL_W} {y} width={PLOT_W} height={h} rx="3" />
 					{#if lane.kind === 'line'}
 						{@const path = linePath(lane, y, h)}
@@ -231,11 +256,17 @@
 				</g>
 			{/each}
 
-			{#each markers as m, i (i)}
-				<g class="marker {m.tone}">
-					<line x1={x(m.index)} x2={x(m.index)} y1={TOP - 6} y2={layout.height - AXIS_H} />
-					<text x={x(m.index) + 3} y={TOP - 9}>{m.label}</text>
-				</g>
+			{#each placedMarkers as m, i (i)}
+				<line
+					class="marker-line {m.tone}"
+					x1={m.mx}
+					x2={m.mx}
+					y1={TOP - 6 - m.row * MARKER_ROW}
+					y2={layout.height - AXIS_H}
+				/>
+			{/each}
+			{#each placedMarkers as m, i (i)}
+				<text class="marker-label {m.tone}" x={m.left} y={TOP - 9 - m.row * MARKER_ROW}>{m.label}</text>
 			{/each}
 
 			<g class="axis">
@@ -292,14 +323,9 @@
 		font-size: 0.8rem;
 		color: var(--muted);
 	}
-	.scroll {
-		overflow-x: auto;
-		-webkit-overflow-scrolling: touch;
-	}
 	svg {
 		display: block;
 		width: 100%;
-		min-width: 560px;
 		height: auto;
 		font-family: var(--sans);
 		touch-action: pan-y;
@@ -356,27 +382,25 @@
 		stroke: var(--accent);
 		stroke-width: 3;
 	}
-	.marker line {
+	.marker-line {
+		stroke: var(--muted);
 		stroke-width: 1;
 		stroke-dasharray: 2 3;
 	}
-	.marker text {
-		font-size: 10.5px;
-		font-family: var(--mono);
-	}
-	.marker.accent line {
+	.marker-line.accent {
 		stroke: var(--accent);
 	}
-	.marker.accent text {
-		fill: var(--accent);
-	}
-	.marker.muted line,
-	.marker.store line {
-		stroke: var(--muted);
-	}
-	.marker.muted text,
-	.marker.store text {
+	.marker-label {
 		fill: var(--muted);
+		font-size: 10.5px;
+		font-family: var(--mono);
+		/* A halo, so another marker's line doesn't run through the letters. */
+		stroke: var(--surface);
+		stroke-width: 4px;
+		paint-order: stroke;
+	}
+	.marker-label.accent {
+		fill: var(--accent);
 	}
 	.axis line {
 		stroke: var(--muted);

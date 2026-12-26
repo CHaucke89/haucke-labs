@@ -66,10 +66,10 @@
 						</ul>
 						<RepoStats repo={repoName(project.repo)} initial={data.stats[project.slug]} />
 						<p class="actions">
-							<a href="/projects/{project.slug}"
+							<a class="tap" href="/projects/{project.slug}"
 								>Read more<span class="visually-hidden"> about {project.name}</span> →</a
 							>
-							<a class="muted" href={project.repo}
+							<a class="muted tap" href={project.repo}
 								>Source<span class="visually-hidden"> for {project.name}</span></a
 							>
 						</p>
@@ -100,41 +100,30 @@
 		translate: -50% 0;
 		overflow: hidden;
 		pointer-events: none;
-		mask-image: linear-gradient(transparent, #000 15%, #000 60%, transparent);
+		/* Fades out toward the text, which needs 4.5:1 against whatever is behind it. */
+		mask:
+			linear-gradient(transparent, #000 15%, #000 60%, transparent) intersect,
+			linear-gradient(to right, transparent 45%, #000 85%);
 	}
 	.backdrop::before,
 	.backdrop::after {
 		content: '';
 		position: absolute;
+		inset: 0;
 	}
 	.backdrop::before {
-		inset: 0;
 		background:
 			linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 48px 48px,
 			linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 48px 48px;
-		mask-image: radial-gradient(ellipse 55% 90% at 35% 50%, #000, transparent 75%);
-		animation: pan 40s linear infinite;
 	}
 	.backdrop::after {
-		inset: -25%;
-		background:
-			radial-gradient(circle at 25% 40%, var(--glow), transparent 30%),
-			radial-gradient(circle at 70% 30%, color-mix(in oklab, var(--glow) 60%, transparent), transparent 28%),
-			radial-gradient(circle at 55% 70%, color-mix(in oklab, var(--glow) 45%, transparent), transparent 32%);
-		filter: blur(48px);
-		animation: drift 26s ease-in-out infinite alternate;
+		background: radial-gradient(ellipse 45% 80% at 85% 40%, var(--glow), transparent);
 	}
-	@keyframes pan {
-		to {
-			background-position: 48px 48px;
-		}
-	}
-	@keyframes drift {
-		from {
-			transform: translate(-4%, -2%) rotate(0deg) scale(1);
-		}
-		to {
-			transform: translate(5%, 3%) rotate(12deg) scale(1.08);
+	/* The text spans the full width here, so there is no clear side to put the glow on. */
+	@media (width < 52rem) {
+		.backdrop {
+			--glow: color-mix(in oklab, var(--accent) 10%, transparent);
+			--line: color-mix(in oklab, var(--accent) 6%, transparent);
 		}
 	}
 	.eyebrow {
@@ -288,8 +277,6 @@
 		color: var(--muted);
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.backdrop::before,
-		.backdrop::after,
 		.card:hover :global(.edge) {
 			animation: none;
 		}

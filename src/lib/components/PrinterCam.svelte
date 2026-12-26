@@ -67,6 +67,7 @@
 		</span>
 		<button
 			type="button"
+			class="tap"
 			aria-pressed={live}
 			onclick={() => (live = !live)}
 			disabled={status === 'offline'}

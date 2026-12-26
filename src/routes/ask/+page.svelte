@@ -95,7 +95,7 @@
 			<p id="try">Try one of these:</p>
 			<ul aria-labelledby="try">
 				{#each SUGGESTIONS as s (s)}
-					<li><button type="button" class="chip" onclick={() => ask(s)}>{s}</button></li>
+					<li><button type="button" class="chip tap" onclick={() => ask(s)}>{s}</button></li>
 				{/each}
 			</ul>
 		</div>
@@ -141,12 +141,12 @@
 		<div class="row">
 			<span class="count mono" class:over={length > MAX_QUESTION}>{length}/{MAX_QUESTION}</span>
 			{#if turns.length && !busy}
-				<button type="button" class="secondary" onclick={() => (turns = [])}>Clear</button>
+				<button type="button" class="secondary tap" onclick={() => (turns = [])}>Clear</button>
 			{/if}
 			{#if busy}
-				<button type="button" class="secondary" onclick={() => controller?.abort()}>Stop</button>
+				<button type="button" class="secondary tap" onclick={() => controller?.abort()}>Stop</button>
 			{/if}
-			<button type="submit" disabled={busy || length === 0 || length > MAX_QUESTION}>Ask</button>
+			<button type="submit" class="tap" disabled={busy || length === 0 || length > MAX_QUESTION}>Ask</button>
 		</div>
 	</form>
 </section>

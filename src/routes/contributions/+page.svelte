@@ -65,7 +65,7 @@
 						<ul class="list" role="list">
 							{#each group.items as pr (pr.url)}
 								<li>
-									<a class="title" href={pr.url}>{pr.title}</a>
+									<a class="title tap" href={pr.url}>{pr.title}</a>
 									<p class="meta mono">
 										{pr.repo}#{pr.number} ·
 										{pr.status === 'merged' ? 'Merged' : 'Opened'}
@@ -126,6 +126,7 @@
 		border-radius: 8px;
 	}
 	.title {
+		justify-content: flex-start;
 		font-weight: 600;
 	}
 	.meta {

@@ -30,7 +30,7 @@
 />
 
 <article>
-	<p class="back"><a href="/">← All projects</a></p>
+	<p class="back"><a class="tap" href="/">← All projects</a></p>
 
 	<header>
 		<h1>{project.name}</h1>
@@ -40,7 +40,7 @@
 				<dt>Role</dt>
 				<dd>{project.role}</dd>
 			</div>
-			<div>
+			<div class="github">
 				<dt>GitHub</dt>
 				<dd>
 					{#key project.slug}
@@ -61,9 +61,9 @@
 		</dl>
 		<div class="actions">
 			{#if project.demo}
-				<a class="button" href={project.demo.href}>{project.demo.label}</a>
+				<a class="button tap" href={project.demo.href}>{project.demo.label}</a>
 			{/if}
-			<a class="button" href={project.repo}>View source on GitHub</a>
+			<a class="button tap" href={project.repo}>View source on GitHub</a>
 		</div>
 	</header>
 
@@ -113,7 +113,7 @@
 
 	<nav class="next" aria-label="Next project">
 		<span>Next project</span>
-		<a href="/projects/{data.next.slug}">{data.next.name} →</a>
+		<a class="tap" href="/projects/{data.next.slug}">{data.next.name} →</a>
 	</nav>
 </article>
 
@@ -148,6 +148,9 @@
 		display: grid;
 		grid-template-columns: 5rem 1fr;
 		align-items: baseline;
+	}
+	.github:not(:has(:global(.stats))) {
+		display: none;
 	}
 	dt {
 		color: var(--muted);

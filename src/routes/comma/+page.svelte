@@ -50,9 +50,9 @@
 	<h1>{message.title}</h1>
 	<p class="lede">{message.body}</p>
 	{#if data.state === 'signed-out'}
-		<a class="button" href={loginUrl('github', '/comma')} data-sveltekit-reload>Sign in with GitHub</a>
+		<a class="button tap" href={loginUrl('github', '/comma')} data-sveltekit-reload>Sign in with GitHub</a>
 	{:else if data.state === 'not-owner'}
-		<a href="/projects/cloudypilot">See cloudypilot</a>
+		<a class="tap" href="/projects/cloudypilot">See cloudypilot</a>
 	{/if}
 </section>
 

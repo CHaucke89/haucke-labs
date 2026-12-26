@@ -9,7 +9,7 @@
 <Seo title="Posts tagged {data.tag}" description="Blog posts by Christopher Haucke tagged {data.tag}." />
 
 <article>
-	<p class="back"><a href="/blog">← All posts</a></p>
+	<p class="back"><a class="tap" href="/blog">← All posts</a></p>
 	<h1>Posts tagged <span class="accent">{data.tag}</span></h1>
 	<PostList posts={data.posts} />
 </article>

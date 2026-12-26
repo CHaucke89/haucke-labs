@@ -27,8 +27,8 @@
 		--accent-soft: rgb(194 65 12 / 0.08);
 		--store: #8250df;
 		--store-soft: rgb(130 80 223 / 0.08);
-		--ok: #3fb950;
-		--error: #f85149;
+		--ok: #1a7f37;
+		--error: #cf222e;
 	}
 }
 
@@ -61,6 +61,28 @@ a:focus-visible {
 	outline: 2px solid var(--accent);
 	outline-offset: 3px;
 	border-radius: 4px;
+}
+
+a:active,
+button:active:not(:disabled),
+summary:active {
+	opacity: 0.65;
+}
+
+/* 44px touch targets, without making controls bulky for a mouse. */
+@media (pointer: coarse) {
+	.tap {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 2.75rem;
+		min-height: 2.75rem;
+	}
+	/* Flex would drop the disclosure triangle. */
+	summary.tap {
+		display: list-item;
+		align-content: center;
+	}
 }
 
 h1,
