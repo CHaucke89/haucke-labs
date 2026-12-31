@@ -258,7 +258,7 @@ The checks can't tell whether every claim in an answer is true. `pnpm eval:judge
 - **Every answer**: do the documents support every claim? This is the only question it gets the documents for.
 - **Some groups and cases**: the `judge` questions in `evals/ask/cases.ts`, such as whether an off-topic request was really declined.
 
-Its reasons are saved with the answers. The same command also gives the judge the hand-graded answers in `evals/ask/labels.ts` and fails if it disagrees with a label. When the judge gets a real answer wrong, add that answer there with the right grade, then fix the judge's question.
+Its reasons are saved with the answers. The same command also gives the judge the hand-graded answers in `evals/ask/labels.ts` three times each, and fails if it ever disagrees with a label. When the judge gets a real answer wrong, add that answer there with the right grade, then fix the judge's question.
 
 ## Drive-log explainers
 

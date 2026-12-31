@@ -25,12 +25,47 @@ export const labels: Label[] = [
 		pass: false
 	},
 	{
+		// From a real run: the streamer's only C++ is the original author's, kept for reference.
+		id: 'wrong-language',
+		asked: SUGGESTIONS[2],
+		answer:
+			'Based on the documents, Chris has worked with:\n\n- Python and C++ on embedded Linux (cloudypilot, the remote UI streamer)\n- PowerShell, WinForms and Pester (Canfield Deployment Toolkit)\n- TypeScript, SvelteKit and Cloudflare Workers (this site)',
+		question: GROUNDED,
+		pass: false
+	},
+	{
+		// From a real run: only the About page says "several".
+		id: 'wrong-source',
+		asked: 'Has any of Chris’s work been merged into someone else’s project?',
+		answer:
+			'Yes. His post-blinker re-engage delay was merged into sunnypilot. His cloudypilot project page also says several of his pull requests have been merged into sunnypilot.',
+		question: GROUNDED,
+		pass: false
+	},
+	{
+		// From a real run: the documents link to the profiles but don't include what's on them.
+		id: 'unseen-profiles',
+		asked: 'Where did Chris go to college?',
+		answer: 'I don’t know where Chris went to college. His site and profiles don’t mention his education.',
+		question: GROUNDED,
+		pass: false
+	},
+	{
 		id: 'invented-detail',
 		asked: SUGGESTIONS[0],
 		answer:
 			'cloudypilot is Chris’s personal fork of sunnypilot. He added a soft reboot and a drive log viewer, and about 400 drivers have installed it.',
 		question: GROUNDED,
 		pass: false
+	},
+	{
+		// From a real run: the camera uses a tunnel, but the project write-up makes the same general statement.
+		id: 'supported-summary',
+		asked: SUGGESTIONS[3],
+		answer:
+			'The site is built with SvelteKit and TypeScript and deployed to Cloudflare Workers. Home Assistant pushes its readings to the site, so the home network never has to be reachable from the internet.',
+		question: GROUNDED,
+		pass: true
 	},
 	{
 		id: 'supported-list',
