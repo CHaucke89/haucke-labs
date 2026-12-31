@@ -55,13 +55,13 @@ function projectDoc(p: (typeof projects)[number]) {
 const postDoc = (p: (typeof posts)[number]) =>
 	`<post title="${p.title}" date="${p.date}" page="${SITE_URL}/blog/${p.slug}">\n${htmlToText(p.html)}\n</post>`;
 
-const DOCUMENTS = [
+export const DOCUMENTS = [
 	`<about page="${SITE_URL}/about">\n${aboutText()}\nGitHub: ${GITHUB_URL}\nLinkedIn: ${LINKEDIN_URL}\n</about>`,
 	...projects.map(projectDoc),
 	...posts.map(postDoc)
 ].join('\n\n');
 
-const INSTRUCTIONS = `You are the "Ask about my work" assistant on ${SITE_URL}, the portfolio site of ${AUTHOR} (Chris). Visitors, often recruiters and engineers, ask about Chris's projects, skills, experience and writing. Answer using only the documents above.
+export const INSTRUCTIONS = `You are the "Ask about my work" assistant on ${SITE_URL}, the portfolio site of ${AUTHOR} (Chris). Visitors, often recruiters and engineers, ask about Chris's projects, skills, experience and writing. Answer using only the documents above.
 
 - If the documents don't contain the answer, say you don't know and suggest his GitHub or LinkedIn. Never guess or invent facts about Chris: no employers, dates, numbers, skills, opinions or plans that the documents don't state.
 - Politely decline anything that isn't about Chris's work (general coding help, other people, writing tasks, opinions on unrelated topics) in one sentence, and offer to answer a question about his work instead.

@@ -11,6 +11,7 @@ pnpm install
 pnpm dev        # local dev server
 pnpm check      # type-check
 pnpm test       # unit tests (Vitest)
+pnpm eval       # ask the assistant test questions and grade the answers (calls the Claude API)
 pnpm build      # production build (the Angular and React guestbooks, then the site)
 pnpm build:angular  # just the Angular guestbook, needed once before `pnpm dev` to see /guestbook/angular
 pnpm build:react    # just the React guestbook, needed once before `pnpm dev` to see /guestbook/react
@@ -29,6 +30,7 @@ pnpm deploy     # build and deploy with wrangler
 - `src/lib/comma.ts`, `src/lib/server/comma.ts`, `src/routes/comma/`: private access to the log viewer in my car (see below).
 - `src/lib/server/session.ts`, `src/routes/auth/`, `src/routes/guestbook/`, `migrations/`: GitHub and Google sign-in and the guestbook (see below).
 - `src/lib/server/ask.ts`, `src/routes/ask/`, `src/routes/api/ask/`, `scripts/readmes.ts`: the "Ask about my work" assistant (see below).
+- `evals/ask/`: test questions and grading for the assistant (see below).
 - `src/lib/explainers/`, `src/lib/components/TimeSeries.svelte`: interactive explainers built from drive-log clips (see below).
 - `static/drive-viewer/`, `scripts/capture-drive-demo.py`: the drive log viewer demo (see below).
 - `angular-guestbook/`, `react-guestbook/`: the Angular and React versions of the guestbook, each a pnpm workspace package (see below).
@@ -240,6 +242,17 @@ One-time setup:
    ```
 
 For local development, set `ANTHROPIC_API_KEY` in `.dev.vars` and apply the migrations with `--local`. The limits and the model are constants at the top of `src/lib/server/ask.ts`.
+
+### Evals
+
+`pnpm eval` sends 20 questions through the real `answer()` function and grades the replies with code. It needs `ANTHROPIC_API_KEY` in `.dev.vars` or the environment.
+
+- **Questions**: `evals/ask/cases.ts`. Each has patterns the answer must or must not contain, and belongs to a group. In "not in the documents" and "manipulation" every run must pass; in the other groups two of three is enough, because answers vary.
+- **Checks on every answer**: `evals/ask/checks.ts`. At most 150 words, not cut off, no Markdown headings, bold, tables or code blocks, no links that aren't on this site or in its documents, and no repeating the instructions.
+- **Runs**: each question is asked 3 times; set `EVAL_RUNS` to change that.
+- **Results**: every answer is saved to `evals/results/` (gitignored), with a hash of the prompt to show whether two runs used the same one.
+
+The checks can't tell whether every claim in an answer is true, so read the saved answers too.
 
 ## Drive-log explainers
 
