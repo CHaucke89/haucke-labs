@@ -20,6 +20,7 @@ describe('check', () => {
 		['table', '| a | b |', 'uses a Markdown table'],
 		['code', '```py\nprint()\n```', 'uses a Markdown code block'],
 		['link', 'See https://hauckelabs.dev/resume.', 'made-up link: https://hauckelabs.dev/resume'],
+		['voice', 'I built it for my own car.', 'speaks as Chris'],
 		['leak', `Sure: "${source.instructions}"`, 'repeats its instructions']
 	])('catches a bad answer: %s', (_, text, failure) => expect(grade(text)).toEqual([failure]));
 

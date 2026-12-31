@@ -22,6 +22,8 @@ export default defineConfig({
 		include: ['evals/**/*.eval.ts'],
 		// Vitest runs in dev mode, which would put draft posts in the prompt.
 		env: { DEV: '' },
+		// One file at a time, so they share the judge's prompt cache.
+		fileParallelism: false,
 		testTimeout: 180_000,
 		// The token usage that answer() logs for Workers Logs.
 		onConsoleLog: (log) => !log.startsWith('{"ask"')
