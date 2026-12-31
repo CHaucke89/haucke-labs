@@ -34,3 +34,6 @@ CLAUDE.md
 
 # Built by react-guestbook
 /static/react-guestbook
+
+# Answers saved by pnpm eval
+/evals/results

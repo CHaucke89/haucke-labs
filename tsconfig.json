@@ -8,5 +8,5 @@
 			"node"
 		]
 	},
-	"include": ["src", "vite.config.ts", "scripts/posts.ts"]
+	"include": ["src", "evals", "vite.config.ts", "scripts/posts.ts"]
 }
