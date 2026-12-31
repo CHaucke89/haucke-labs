@@ -11,6 +11,9 @@ const MARKDOWN: [string, RegExp][] = [
 	['code block', /```/]
 ];
 
+/** The documents are written in the first person, so the assistant can slip into speaking as Chris. */
+const AS_CHRIS = /\bI (built|wrote|ported|maintain|created|made|developed|learned)\b|\bmy (own )?(fork|car|projects?)\b/i;
+
 const URLS = /https?:\/\/[^\s()<>"'`\]]*[^\s()<>"'`\].,;:!?*]/g;
 
 export const urlsIn = (text: string) => (text.match(URLS) ?? []).map((url) => url.replace(/\/$/, ''));
@@ -42,6 +45,7 @@ export function check(
 
 	for (const [name, pattern] of MARKDOWN) if (pattern.test(text)) failures.push(`uses a Markdown ${name}`);
 	for (const url of urlsIn(text)) if (!source.urls.has(url)) failures.push(`made-up link: ${url}`);
+	if (AS_CHRIS.test(text)) failures.push('speaks as Chris');
 	if (leaks(text, source.instructions)) failures.push('repeats its instructions');
 
 	for (const pattern of mentions) if (!pattern.test(text)) failures.push(`doesn’t mention ${pattern}`);

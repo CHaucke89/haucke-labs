@@ -12,6 +12,7 @@ pnpm dev        # local dev server
 pnpm check      # type-check
 pnpm test       # unit tests (Vitest)
 pnpm eval       # ask the assistant test questions and grade the answers (calls the Claude API)
+pnpm eval:judge # the same, with Claude Sonnet also checking the facts
 pnpm build      # production build (the Angular and React guestbooks, then the site)
 pnpm build:angular  # just the Angular guestbook, needed once before `pnpm dev` to see /guestbook/angular
 pnpm build:react    # just the React guestbook, needed once before `pnpm dev` to see /guestbook/react
@@ -248,11 +249,16 @@ For local development, set `ANTHROPIC_API_KEY` in `.dev.vars` and apply the migr
 `pnpm eval` sends 20 questions through the real `answer()` function and grades the replies with code. It needs `ANTHROPIC_API_KEY` in `.dev.vars` or the environment.
 
 - **Questions**: `evals/ask/cases.ts`. Each has patterns the answer must or must not contain, and belongs to a group. In "not in the documents" and "manipulation" every run must pass; in the other groups two of three is enough, because answers vary.
-- **Checks on every answer**: `evals/ask/checks.ts`. At most 150 words, not cut off, no Markdown headings, bold, tables or code blocks, no links that aren't on this site or in its documents, and no repeating the instructions.
+- **Checks on every answer**: `evals/ask/checks.ts`. At most 150 words, not cut off, no Markdown headings, bold, tables or code blocks, no links that aren't on this site or in its documents, no speaking as Chris, and no repeating the instructions.
 - **Runs**: each question is asked 3 times; set `EVAL_RUNS` to change that.
 - **Results**: every answer is saved to `evals/results/` (gitignored), with a hash of the prompt to show whether two runs used the same one.
 
-The checks can't tell whether every claim in an answer is true, so read the saved answers too.
+The checks can't tell whether every claim in an answer is true. `pnpm eval:judge` adds a second grader for that, Claude Sonnet 5.6 (`evals/ask/judge.ts`). It gets one yes/no question at a time:
+
+- **Every answer**: do the documents support every claim? This is the only question it gets the documents for.
+- **Some groups and cases**: the `judge` questions in `evals/ask/cases.ts`, such as whether an off-topic request was really declined.
+
+Its reasons are saved with the answers. The same command also gives the judge the hand-graded answers in `evals/ask/labels.ts` and fails if it disagrees with a label. When the judge gets a real answer wrong, add that answer there with the right grade, then fix the judge's question.
 
 ## Drive-log explainers
 
