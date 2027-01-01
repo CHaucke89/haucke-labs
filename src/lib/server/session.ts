@@ -84,6 +84,9 @@ export function clearSession(cookies: Cookies): void {
 export function safeNext(next: string | null | undefined): string {
 	if (!next?.startsWith('/')) return '/';
 	// Parse rather than pattern-match: browsers also read "//x", "/\x" and "/<tab>/x" as another host.
-	const url = new URL(next, 'http://local');
-	return url.origin === 'http://local' ? url.pathname + url.search + url.hash : '/';
+	const url = URL.parse(next, 'http://local');
+	if (url?.origin !== 'http://local') return '/';
+	const path = url.pathname + url.search + url.hash;
+	// Resolving the dots in "/.//x" leaves "//x", which is another host again.
+	return path.startsWith('//') ? '/' : path;
 }

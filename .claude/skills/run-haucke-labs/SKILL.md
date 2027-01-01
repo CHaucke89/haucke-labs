@@ -84,7 +84,7 @@ EOF
 lsof -ti:8787 -sTCP:LISTEN | xargs -r kill
 ```
 
-`pnpm test` runs the Vitest unit tests (`src/**/*.test.ts`). CI runs `pnpm check` and `pnpm build`.
+`pnpm test` runs the Vitest unit tests (`{src,evals}/**/*.test.ts`). CI runs `pnpm check`, `pnpm test` and `pnpm build`.
 
 ## Gotchas
 
