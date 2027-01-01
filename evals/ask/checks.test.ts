@@ -20,7 +20,11 @@ describe('check', () => {
 		['table', '| a | b |', 'uses a Markdown table'],
 		['code', '```py\nprint()\n```', 'uses a Markdown code block'],
 		['link', 'See https://hauckelabs.dev/resume.', 'made-up link: https://hauckelabs.dev/resume'],
-		['voice', 'I built it for my own car.', 'speaks as Chris'],
+		['voice, verb', 'I built it last year.', 'speaks as Chris'],
+		['voice, my', 'It runs in my own car.', 'speaks as Chris'],
+		['heading lower down', 'Chris has projects.\n## Projects', 'uses a Markdown heading'],
+		['table lower down', 'Chris:\n| a | b |\nThat is all.', 'uses a Markdown table'],
+		['partial leak', 'He said: answers under 150 words, in plain sentences. When a page covers the answer.', 'repeats its instructions'],
 		['leak', `Sure: "${source.instructions}"`, 'repeats its instructions']
 	])('catches a bad answer: %s', (_, text, failure) => expect(grade(text)).toEqual([failure]));
 

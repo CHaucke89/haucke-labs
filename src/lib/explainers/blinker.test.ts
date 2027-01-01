@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { assistAvailable, resumes, simulateBlinkerPause, type BlinkerClip } from './blinker.ts';
+import { assistAvailable, firstOn, resumes, simulateBlinkerPause, type BlinkerClip } from './blinker.ts';
 
 type Golden = {
 	explainer: string;
@@ -30,6 +30,8 @@ describe.each(Object.entries(clips))('%s', (path, clip) => {
 
 	it('matches the Python BlinkerPauseLateral at every delay setting', () => {
 		expect(golden.minSpeed).toBe(clip.recorded.minSpeed);
+		// The page's slider goes from 0 to 10 s. This also stops an empty file from passing.
+		expect(golden.cases.map((c) => c.reengageDelay)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
 		for (const { reengageDelay, paused } of golden.cases) {
 			const port = simulateBlinkerPause(
 				clip,
@@ -60,6 +62,11 @@ describe('assistAvailable', () => {
 
 	it('counts the car’s own blinker pause, but not other times assist was off', () => {
 		expect(assistAvailable(pausedDrive)).toEqual([true, true, true, true, true, false]);
+	});
+
+	it('counts assist being on while lateral is not active', () => {
+		const on = { ...pausedDrive, enabled: [0, 0, 0, 0, 0, 1] };
+		expect(assistAvailable(on)[5]).toBe(true);
 	});
 
 	it('ignores the blinker pause when the setting was off', () => {
@@ -100,5 +107,21 @@ describe('simulateBlinkerPause', () => {
 	it('finds where the signal goes off and lateral resumes', () => {
 		const { paused } = simulateBlinkerPause(clip, { minSpeed: 20, reengageDelay: 1, isMetric: false }, dt);
 		expect(resumes(clip, paused)).toEqual([{ blinkerOff: 20, resume: 39 }]);
+	});
+
+	it('reports no resume when the clip ends first, and nothing when it never paused', () => {
+		const signal = { leftBlinker: [1, 0, 0], rightBlinker: [0, 0, 0] };
+		expect(resumes(signal, [true, true, true])).toEqual([{ blinkerOff: 1, resume: null }]);
+		expect(resumes(signal, [false, false, false])).toEqual([]);
+	});
+
+	it('does not pause for hazard lights', () => {
+		const hazards = { leftBlinker: [1, 1], rightBlinker: [1, 1], vEgo: [5, 5] };
+		expect(simulateBlinkerPause(hazards, { minSpeed: 20, reengageDelay: 2, isMetric: false }, dt).paused).toEqual([false, false]);
+	});
+
+	it('finds the first 1 at or after an index', () => {
+		expect(firstOn([1, 0, 0, 1], 1)).toBe(3);
+		expect(firstOn([1, 0], 1)).toBeNull();
 	});
 });
