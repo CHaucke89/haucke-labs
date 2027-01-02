@@ -284,6 +284,7 @@ Clips come from cloudypilot's extractor (`openpilot/cloudypilot/tools/explainers
 cloudypilot's drive log viewer, running on saved API responses instead of a car. It's plain static files, so `pnpm dev` only serves it at `/drive-viewer/index.html`.
 
 - `viewer/`: unmodified copies of the viewer's JavaScript and CSS. To update them, copy `*.js` and `drives.css` from `openpilot/cloudypilot/system/drive_logs/static/` in cloudypilot.
+- `fonts/`: the two Inter fonts `drives.css` loads, from `openpilot/selfdrive/assets/fonts/` in cloudypilot (stored in Git LFS).
 - `saved-api.js`: replaces the viewer's `api()` function with one that reads `data/`. An import map in `index.html` swaps it in, so the viewer's files don't need changing.
 - `data/`: the saved responses, currently one drive from comma.ai's public test data.
 

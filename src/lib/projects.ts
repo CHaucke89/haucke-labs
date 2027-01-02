@@ -57,7 +57,7 @@ export const projects: Project[] = [
 			src: '/projects/drive-viewer-light.webp',
 			dark: '/projects/drive-viewer-dark.webp',
 			width: 1256,
-			height: 496,
+			height: 648,
 			alt: 'Steering angle chart from the drive log viewer. The actual angle follows the requested angle until 3:02, then swings to about -155 degrees with the driver steering.',
 			caption: 'The drive log viewer on a public comma.ai test drive. The driver takes over at the vertical line (3:02), and the requested angle stops there.'
 		},
