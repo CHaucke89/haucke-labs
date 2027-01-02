@@ -11,8 +11,11 @@ const TIMEOUT_MS = 15_000;
 // The comma parses a minute of full-rate log for these.
 const STEERING_TIMEOUT_MS = 90_000;
 
+const STEERING_MAX_AGE_S = 3600;
+const FONT_MAX_AGE_S = 7 * 24 * 3600;
+
 // "/" is Remote UI on the comma but the home page here.
-const HIDE_REMOTE_UI_LINK = '<style>a.nav[href="/"] { display: none; }</style>';
+const HIDE_REMOTE_UI_LINK = '<style>a[href="/"] { display: none; }</style>';
 
 /** Passes read-only requests from the site's owner to the drive log viewer on the comma. */
 export const GET: RequestHandler = async ({ params, url, locals }) => {
@@ -32,12 +35,13 @@ export const GET: RequestHandler = async ({ params, url, locals }) => {
 		return json({ error: 'The comma isn’t reachable right now.' }, { status: 503 });
 	}
 
+	const maxAge = path.includes('/steering/') ? STEERING_MAX_AGE_S : path.startsWith('fonts/') ? FONT_MAX_AGE_S : 0;
 	const body = isPage ? (await res.text()).replace('</head>', `${HIDE_REMOTE_UI_LINK}</head>`) : res.body;
 	return new Response(body, {
 		status: res.status,
 		headers: {
 			'content-type': res.headers.get('content-type') ?? 'application/octet-stream',
-			'cache-control': path.includes('/steering/') && res.ok ? 'private, max-age=3600' : 'private, no-store',
+			'cache-control': res.ok && maxAge ? `private, max-age=${maxAge}` : 'private, no-store',
 			'x-content-type-options': 'nosniff',
 			'x-frame-options': 'DENY'
 		}
